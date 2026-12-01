@@ -40,6 +40,7 @@ class FileCreateParams(TypedDict, total=False):
             "entity_supplemental_document",
             "unusual_activity_report_attachment",
             "proof_of_authorization_request_submission",
+            "checkbook_leading_pages",
         ]
     ]
     """What the File will be used for in Increase's systems.
@@ -81,6 +82,9 @@ class FileCreateParams(TypedDict, total=False):
       Report.
     - `proof_of_authorization_request_submission` - A file containing additional
       evidence for a Proof of Authorization Request Submission.
+    - `checkbook_leading_pages` - A document to be printed on pages at the front of
+      a Checkbook. This must be a PDF whose pages are all US letter size and all
+      have the same orientation.
     """
 
     description: str
