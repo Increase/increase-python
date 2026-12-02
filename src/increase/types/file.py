@@ -81,6 +81,7 @@ class File(BaseModel):
         "account_verification_letter",
         "funding_instructions",
         "hold_harmless_letter",
+        "checkbook_leading_pages",
     ]
     """What the File will be used for.
 
@@ -140,6 +141,9 @@ class File(BaseModel):
     - `account_verification_letter` - An account verification letter.
     - `funding_instructions` - Funding instructions.
     - `hold_harmless_letter` - A Hold Harmless Letter.
+    - `checkbook_leading_pages` - A document to be printed on pages at the front of
+      a Checkbook. This must be a PDF whose pages are all US letter size and all
+      have the same orientation.
     """
 
     type: Literal["file"]

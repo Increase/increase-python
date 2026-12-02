@@ -79,6 +79,7 @@ class FilesResource(SyncAPIResource):
             "entity_supplemental_document",
             "unusual_activity_report_attachment",
             "proof_of_authorization_request_submission",
+            "checkbook_leading_pages",
         ],
         description: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -138,6 +139,9 @@ class FilesResource(SyncAPIResource):
                 Report.
               - `proof_of_authorization_request_submission` - A file containing additional
                 evidence for a Proof of Authorization Request Submission.
+              - `checkbook_leading_pages` - A document to be printed on pages at the front of
+                a Checkbook. This must be a PDF whose pages are all US letter size and all
+                have the same orientation.
 
           description: The description you choose to give the File.
 
@@ -367,6 +371,7 @@ class AsyncFilesResource(AsyncAPIResource):
             "entity_supplemental_document",
             "unusual_activity_report_attachment",
             "proof_of_authorization_request_submission",
+            "checkbook_leading_pages",
         ],
         description: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -426,6 +431,9 @@ class AsyncFilesResource(AsyncAPIResource):
                 Report.
               - `proof_of_authorization_request_submission` - A file containing additional
                 evidence for a Proof of Authorization Request Submission.
+              - `checkbook_leading_pages` - A document to be printed on pages at the front of
+                a Checkbook. This must be a PDF whose pages are all US letter size and all
+                have the same orientation.
 
           description: The description you choose to give the File.
 

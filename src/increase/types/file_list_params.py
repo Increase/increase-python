@@ -100,6 +100,7 @@ _PurposeReservedKeywords = TypedDict(
                 "account_verification_letter",
                 "funding_instructions",
                 "hold_harmless_letter",
+                "checkbook_leading_pages",
             ]
         ],
     },
