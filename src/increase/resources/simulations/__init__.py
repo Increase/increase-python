@@ -104,6 +104,14 @@ from .wire_transfers import (
     WireTransfersResourceWithStreamingResponse,
     AsyncWireTransfersResourceWithStreamingResponse,
 )
+from .card_financials import (
+    CardFinancialsResource,
+    AsyncCardFinancialsResource,
+    CardFinancialsResourceWithRawResponse,
+    AsyncCardFinancialsResourceWithRawResponse,
+    CardFinancialsResourceWithStreamingResponse,
+    AsyncCardFinancialsResourceWithStreamingResponse,
+)
 from .card_increments import (
     CardIncrementsResource,
     AsyncCardIncrementsResource,
@@ -330,6 +338,12 @@ __all__ = [
     "AsyncCardBalanceInquiriesResourceWithRawResponse",
     "CardBalanceInquiriesResourceWithStreamingResponse",
     "AsyncCardBalanceInquiriesResourceWithStreamingResponse",
+    "CardFinancialsResource",
+    "AsyncCardFinancialsResource",
+    "CardFinancialsResourceWithRawResponse",
+    "AsyncCardFinancialsResourceWithRawResponse",
+    "CardFinancialsResourceWithStreamingResponse",
+    "AsyncCardFinancialsResourceWithStreamingResponse",
     "CardAuthorizationExpirationsResource",
     "AsyncCardAuthorizationExpirationsResource",
     "CardAuthorizationExpirationsResourceWithRawResponse",

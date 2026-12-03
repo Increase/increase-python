@@ -877,6 +877,12 @@ Methods:
 
 - <code title="post /simulations/card_balance_inquiries">client.simulations.card_balance_inquiries.<a href="./src/increase/resources/simulations/card_balance_inquiries.py">create</a>(\*\*<a href="src/increase/types/simulations/card_balance_inquiry_create_params.py">params</a>) -> <a href="./src/increase/types/card_payment.py">CardPayment</a></code>
 
+## CardFinancials
+
+Methods:
+
+- <code title="post /simulations/card_financials">client.simulations.card_financials.<a href="./src/increase/resources/simulations/card_financials.py">create</a>(\*\*<a href="src/increase/types/simulations/card_financial_create_params.py">params</a>) -> <a href="./src/increase/types/card_payment.py">CardPayment</a></code>
+
 ## CardAuthorizationExpirations
 
 Methods:
