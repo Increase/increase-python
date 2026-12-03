@@ -100,6 +100,14 @@ from .wire_transfers import (
     WireTransfersResourceWithStreamingResponse,
     AsyncWireTransfersResourceWithStreamingResponse,
 )
+from .card_financials import (
+    CardFinancialsResource,
+    AsyncCardFinancialsResource,
+    CardFinancialsResourceWithRawResponse,
+    AsyncCardFinancialsResourceWithRawResponse,
+    CardFinancialsResourceWithStreamingResponse,
+    AsyncCardFinancialsResourceWithStreamingResponse,
+)
 from .card_increments import (
     CardIncrementsResource,
     AsyncCardIncrementsResource,
@@ -322,6 +330,10 @@ class SimulationsResource(SyncAPIResource):
         return CardBalanceInquiriesResource(self._client)
 
     @cached_property
+    def card_financials(self) -> CardFinancialsResource:
+        return CardFinancialsResource(self._client)
+
+    @cached_property
     def card_authorization_expirations(self) -> CardAuthorizationExpirationsResource:
         return CardAuthorizationExpirationsResource(self._client)
 
@@ -489,6 +501,10 @@ class AsyncSimulationsResource(AsyncAPIResource):
     @cached_property
     def card_balance_inquiries(self) -> AsyncCardBalanceInquiriesResource:
         return AsyncCardBalanceInquiriesResource(self._client)
+
+    @cached_property
+    def card_financials(self) -> AsyncCardFinancialsResource:
+        return AsyncCardFinancialsResource(self._client)
 
     @cached_property
     def card_authorization_expirations(self) -> AsyncCardAuthorizationExpirationsResource:
@@ -663,6 +679,10 @@ class SimulationsResourceWithRawResponse:
         return CardBalanceInquiriesResourceWithRawResponse(self._simulations.card_balance_inquiries)
 
     @cached_property
+    def card_financials(self) -> CardFinancialsResourceWithRawResponse:
+        return CardFinancialsResourceWithRawResponse(self._simulations.card_financials)
+
+    @cached_property
     def card_authorization_expirations(self) -> CardAuthorizationExpirationsResourceWithRawResponse:
         return CardAuthorizationExpirationsResourceWithRawResponse(self._simulations.card_authorization_expirations)
 
@@ -816,6 +836,10 @@ class AsyncSimulationsResourceWithRawResponse:
     @cached_property
     def card_balance_inquiries(self) -> AsyncCardBalanceInquiriesResourceWithRawResponse:
         return AsyncCardBalanceInquiriesResourceWithRawResponse(self._simulations.card_balance_inquiries)
+
+    @cached_property
+    def card_financials(self) -> AsyncCardFinancialsResourceWithRawResponse:
+        return AsyncCardFinancialsResourceWithRawResponse(self._simulations.card_financials)
 
     @cached_property
     def card_authorization_expirations(self) -> AsyncCardAuthorizationExpirationsResourceWithRawResponse:
@@ -975,6 +999,10 @@ class SimulationsResourceWithStreamingResponse:
         return CardBalanceInquiriesResourceWithStreamingResponse(self._simulations.card_balance_inquiries)
 
     @cached_property
+    def card_financials(self) -> CardFinancialsResourceWithStreamingResponse:
+        return CardFinancialsResourceWithStreamingResponse(self._simulations.card_financials)
+
+    @cached_property
     def card_authorization_expirations(self) -> CardAuthorizationExpirationsResourceWithStreamingResponse:
         return CardAuthorizationExpirationsResourceWithStreamingResponse(
             self._simulations.card_authorization_expirations
@@ -1132,6 +1160,10 @@ class AsyncSimulationsResourceWithStreamingResponse:
     @cached_property
     def card_balance_inquiries(self) -> AsyncCardBalanceInquiriesResourceWithStreamingResponse:
         return AsyncCardBalanceInquiriesResourceWithStreamingResponse(self._simulations.card_balance_inquiries)
+
+    @cached_property
+    def card_financials(self) -> AsyncCardFinancialsResourceWithStreamingResponse:
+        return AsyncCardFinancialsResourceWithStreamingResponse(self._simulations.card_financials)
 
     @cached_property
     def card_authorization_expirations(self) -> AsyncCardAuthorizationExpirationsResourceWithStreamingResponse:
