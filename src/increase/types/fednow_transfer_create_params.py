@@ -52,11 +52,23 @@ class CreditorAddress(TypedDict, total=False):
     city: Required[str]
     """The city, district, town, or village of the address."""
 
+    country: Required[str]
+    """The ISO 3166, Alpha-2 country code.
+
+    Defaults to `US`.
+    """
+
     postal_code: Required[str]
-    """The postal code component of the address."""
+    """The postal code of the address.
+
+    For an address in the US, the 5 or 9-digit ZIP code.
+    """
 
     state: Required[str]
-    """The US state component of the address."""
+    """The state, province, or other subdivision of the address.
+
+    For an address in the US, the two-letter state code.
+    """
 
     line1: str
     """The first line of the address. This is usually the street number and street."""
@@ -68,11 +80,23 @@ class DebtorAddress(TypedDict, total=False):
     city: Required[str]
     """The city, district, town, or village of the address."""
 
+    country: Required[str]
+    """The ISO 3166, Alpha-2 country code.
+
+    Defaults to `US`.
+    """
+
     postal_code: Required[str]
-    """The postal code component of the address."""
+    """The postal code of the address.
+
+    For an address in the US, the 5 or 9-digit ZIP code.
+    """
 
     state: Required[str]
-    """The US state component of the address."""
+    """The state, province, or other subdivision of the address.
+
+    For an address in the US, the two-letter state code.
+    """
 
     line1: str
     """The first line of the address. This is usually the street number and street."""
