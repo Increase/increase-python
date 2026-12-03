@@ -65,6 +65,7 @@ class TestPhysicalCards:
                 "method": "usps",
                 "schedule": "next_day",
             },
+            company_name="company_name",
             physical_card_profile_id="physical_card_profile_id",
         )
         assert_matches_type(PhysicalCard, physical_card, path=["response"])
@@ -288,6 +289,7 @@ class TestAsyncPhysicalCards:
                 "method": "usps",
                 "schedule": "next_day",
             },
+            company_name="company_name",
             physical_card_profile_id="physical_card_profile_id",
         )
         assert_matches_type(PhysicalCard, physical_card, path=["response"])
