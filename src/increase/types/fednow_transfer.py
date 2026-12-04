@@ -82,14 +82,17 @@ class CreditorAddress(BaseModel):
     city: Optional[str] = None
     """The city, district, town, or village of the address."""
 
+    country: Optional[str] = None
+    """The ISO 3166, Alpha-2 country code."""
+
     line1: Optional[str] = None
     """The first line of the address."""
 
     postal_code: Optional[str] = None
-    """The ZIP code of the address."""
+    """The postal code of the address."""
 
     state: Optional[str] = None
-    """The address state."""
+    """The state, province, or other subdivision of the address."""
 
 
 class DebtorAddress(BaseModel):
@@ -98,14 +101,17 @@ class DebtorAddress(BaseModel):
     city: Optional[str] = None
     """The city, district, town, or village of the address."""
 
+    country: Optional[str] = None
+    """The ISO 3166, Alpha-2 country code."""
+
     line1: Optional[str] = None
     """The first line of the address."""
 
     postal_code: Optional[str] = None
-    """The ZIP code of the address."""
+    """The postal code of the address."""
 
     state: Optional[str] = None
-    """The address state."""
+    """The state, province, or other subdivision of the address."""
 
 
 class Rejection(BaseModel):
