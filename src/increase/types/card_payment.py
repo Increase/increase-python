@@ -1133,6 +1133,7 @@ class ElementCardAuthorizationSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -1210,6 +1211,9 @@ class ElementCardAuthorizationSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -2086,6 +2090,7 @@ class ElementCardBalanceInquirySchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -2163,6 +2168,9 @@ class ElementCardBalanceInquirySchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -2892,6 +2900,7 @@ class ElementCardDeclineSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -2969,6 +2978,9 @@ class ElementCardDeclineSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -3864,6 +3876,7 @@ class ElementCardFinancialSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -3941,6 +3954,9 @@ class ElementCardFinancialSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -4091,7 +4107,7 @@ class ElementCardFinancialVerification(BaseModel):
 class ElementCardFinancial(BaseModel):
     """A Card Financial object.
 
-    This field will be present in the JSON response if and only if `category` is equal to `card_financial`. Card Financials are card transactions that have cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a Card Financial is authorized and cleared in a single message.
+    This field will be present in the JSON response if and only if `category` is equal to `card_financial`. Card Financials are card transactions that have cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a Card Financial is usually authorized and cleared in a single message. On single-message networks, an acquirer can instead send an authorization followed by a non-declinable advice to complete it. In that case, the Card Financial has an `actioner` of `network` and completes the earlier Card Authorization on the same Card Payment.
     """
 
     id: str
@@ -4099,8 +4115,9 @@ class ElementCardFinancial(BaseModel):
 
     actioner: Literal["user", "increase", "network"]
     """
-    Whether this financial was approved by Increase, the card network through
-    stand-in processing, or the user through a real-time decision.
+    Whether this financial was approved by Increase, the card network through a
+    completion advice or through stand-in processing, or the user through a
+    real-time decision.
 
     - `user` - This object was actioned by the user through a real-time decision.
     - `increase` - This object was actioned by Increase without user intervention.
@@ -4353,6 +4370,7 @@ class ElementCardFuelConfirmationSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -4430,6 +4448,9 @@ class ElementCardFuelConfirmationSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -4825,6 +4846,7 @@ class ElementCardIncrementSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -4902,6 +4924,9 @@ class ElementCardIncrementSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -5618,6 +5643,233 @@ class ElementCardRefundPurchaseDetailsFleet(BaseModel):
     price.
     """
 
+    non_fuel_product_codes: Optional[
+        List[
+            Literal[
+                "motor_oil",
+                "oil_change",
+                "engine_service",
+                "transmission_service",
+                "brake_service",
+                "repairs",
+                "tires_batteries_and_accessories",
+                "tires",
+                "batteries",
+                "vehicle_accessories",
+                "vehicle_glass",
+                "car_wash",
+                "de_icing",
+                "auxiliary_power_unit_or_aircraft_jump_seat",
+                "hangar_fee",
+                "landing_fee",
+                "ramp_fees",
+                "call_out_fee",
+                "aircraft_rental",
+                "instruction_fee",
+                "miscellaneous_aviation_products_services",
+                "flight_planning_fees",
+                "weather_fees",
+                "charter_fee",
+                "aircraft_ground_hauling",
+                "communication_fee",
+                "aircraft_cleaning",
+                "cargo_handling",
+                "aircraft_accessories",
+                "avionics",
+                "aircraft_maintenance",
+                "aircraft_fuel_additive",
+                "catering",
+                "general_health_beauty_care",
+                "general_grocery",
+                "soda",
+                "beer_alcoholic",
+                "general_dairy",
+                "miscellaneous",
+                "sales_tax",
+                "storage",
+                "aircraft_ground_power_unit",
+                "aircraft_labor",
+                "aircraft_work_order",
+                "aircraft_service",
+                "transportation",
+                "flight_plans_weather_brief",
+                "pilot_supplies",
+                "aircraft_parking_fees",
+                "aircraft_tie_down_fees",
+                "aircraft_sanitation_fees",
+                "aircraft_parts",
+                "oxygen",
+                "de_fuel",
+                "re_service",
+                "static_dissipater_additive",
+                "corrosion_inhibitor",
+                "airport_fees",
+                "overtime_fees",
+                "it_bladder",
+                "ground_equipment_service_fees",
+                "secure_fees",
+                "flow_fee",
+                "general_automotive_merchandise",
+                "oil_filter",
+                "work_order",
+                "anti_freeze",
+                "washer_fluid",
+                "brake_fluid",
+                "federal_excise_tax_tires",
+                "tire_rotation",
+                "lube",
+                "inspection",
+                "labor",
+                "towing",
+                "road_service",
+                "vehicle_parts",
+                "preventative_maintenance",
+                "air_conditioning_service",
+                "exhaust_service",
+                "body_work",
+                "synthetic_oil",
+                "lamps",
+                "wipers",
+                "hoses",
+                "tire_related_wheel_balance_valve_stem",
+                "service_package",
+                "vehicle_parking",
+                "truck_tank_cleaning",
+                "other_lubricants",
+                "vehicle_fuel_additives_treatment_injected",
+                "vehicle_rental",
+                "air_filter",
+                "vehicle_preparation",
+                "fuel_system",
+                "miscellaneous_vehicle_products_services",
+                "general_dispensed_beverage",
+                "hot_dispensed_beverages",
+                "cold_dispensed_beverages",
+                "frozen_dispensed_beverages",
+                "other_dispensed_beverages",
+                "general_snacks",
+                "salty_snacks",
+                "alternative_snacks",
+                "sweet_snacks_packaged",
+                "general_candy",
+                "fluid_milk_products",
+                "packaged_ice_cream_novelties",
+                "other_dairy",
+                "groceries_edible",
+                "groceries_non_edible",
+                "groceries_perishable",
+                "bread_packaged",
+                "frozen_foods",
+                "general_alcohol",
+                "beer_non_alcoholic",
+                "wine",
+                "liquor",
+                "general_deli",
+                "packaged_sandwiches_deli_products",
+                "prepared_foods",
+                "deli_items",
+                "general_foodservice",
+                "general_lottery",
+                "lottery_instant",
+                "lottery_online",
+                "lottery_other",
+                "general_money_order",
+                "money_order_vendor_payment",
+                "money_order_payroll_check",
+                "money_order_gift_certificate",
+                "money_order_refund_check",
+                "money_order_official_check",
+                "money_order_rebate_check",
+                "money_order_dividend_check",
+                "money_order_utility_check",
+                "general_store_service",
+                "home_delivery",
+                "prepaid_cards_purchase",
+                "prepaid_cards_activation_recharge",
+                "membership_loyalty",
+                "general_publications",
+                "pin_activate_prepaid_card",
+                "pin_return_prepaid_card",
+                "enable_device_handset_unlock",
+                "disable_device_handset_lock",
+                "third_party_prepaid_card_activate",
+                "third_party_prepaid_card_reload",
+                "financial_prepaid_card_activate",
+                "financial_prepaid_card_reload",
+                "proprietary_prepaid_card_activate",
+                "proprietary_prepaid_card_reload",
+                "general_purpose_activate",
+                "general_purpose_reload",
+                "real_time_recharge",
+                "wireless_real_time_recharge",
+                "single_payee_bill_pay",
+                "multiple_payee_bill_pay",
+                "packaged_diesel_exhaust_fluid",
+                "packaged_b99",
+                "packaged_b100",
+                "packaged_additive",
+                "packaged_kerosene",
+                "packaged_propane",
+                "miscellaneous_packaged_fuels",
+                "marine_service",
+                "marine_labor",
+                "marine_work_order",
+                "launch_fee",
+                "slip_rental",
+                "miscellaneous_marine_products_services",
+                "scales",
+                "shower",
+                "tire_repair",
+                "lodging",
+                "wash_out",
+                "trailer_wash",
+                "recreational_vehicle_dump_fee",
+                "electric_vehicle_charging_fee",
+                "electric_vehicle_battery_exchanges",
+                "toll_payments",
+                "self_service_car_wash",
+                "car_care_detailing",
+                "cannabidiol",
+                "discount",
+                "coupon",
+                "lottery_pay_out_instant",
+                "lottery_pay_out_online",
+                "lottery_pay_out_other",
+                "split_tender",
+                "tax_discount_forgiven",
+                "local_discount",
+                "point_of_sale_loyalty_reserved_discount",
+                "bottle_deposit_refund",
+                "miscellaneous_negative_administrative",
+                "tax",
+                "cash_back",
+                "cash_back_fee",
+                "fee",
+                "miscellaneous_aviation_tax",
+                "canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax",
+                "canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax",
+                "swt_rate_canadian",
+                "jet_federal_excise_tax",
+                "aviation_gasoline_federal_excise_tax",
+                "charity",
+                "gratuity",
+                "bottle_deposit",
+                "miscellaneous_administrative",
+                "general_merchandise",
+                "general_ice",
+                "general_tobacco",
+                "cigarettes",
+                "tobacco_other",
+                "general_packaged_beverage",
+                "packaged_beverages_non_alcoholic",
+                "packaged_juice",
+                "other_packaged_beverages",
+                "unknown",
+            ]
+        ]
+    ] = None
+    """The non-fuel products and services purchased, as reported by the merchant."""
+
     odometer_reading: Optional[int] = None
     """The odometer reading reported by the merchant."""
 
@@ -6023,6 +6275,7 @@ class ElementCardRefundSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -6100,6 +6353,9 @@ class ElementCardRefundSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -6330,6 +6586,7 @@ class ElementCardReversalSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -6407,6 +6664,9 @@ class ElementCardReversalSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -7151,6 +7411,233 @@ class ElementCardSettlementPurchaseDetailsFleet(BaseModel):
     price.
     """
 
+    non_fuel_product_codes: Optional[
+        List[
+            Literal[
+                "motor_oil",
+                "oil_change",
+                "engine_service",
+                "transmission_service",
+                "brake_service",
+                "repairs",
+                "tires_batteries_and_accessories",
+                "tires",
+                "batteries",
+                "vehicle_accessories",
+                "vehicle_glass",
+                "car_wash",
+                "de_icing",
+                "auxiliary_power_unit_or_aircraft_jump_seat",
+                "hangar_fee",
+                "landing_fee",
+                "ramp_fees",
+                "call_out_fee",
+                "aircraft_rental",
+                "instruction_fee",
+                "miscellaneous_aviation_products_services",
+                "flight_planning_fees",
+                "weather_fees",
+                "charter_fee",
+                "aircraft_ground_hauling",
+                "communication_fee",
+                "aircraft_cleaning",
+                "cargo_handling",
+                "aircraft_accessories",
+                "avionics",
+                "aircraft_maintenance",
+                "aircraft_fuel_additive",
+                "catering",
+                "general_health_beauty_care",
+                "general_grocery",
+                "soda",
+                "beer_alcoholic",
+                "general_dairy",
+                "miscellaneous",
+                "sales_tax",
+                "storage",
+                "aircraft_ground_power_unit",
+                "aircraft_labor",
+                "aircraft_work_order",
+                "aircraft_service",
+                "transportation",
+                "flight_plans_weather_brief",
+                "pilot_supplies",
+                "aircraft_parking_fees",
+                "aircraft_tie_down_fees",
+                "aircraft_sanitation_fees",
+                "aircraft_parts",
+                "oxygen",
+                "de_fuel",
+                "re_service",
+                "static_dissipater_additive",
+                "corrosion_inhibitor",
+                "airport_fees",
+                "overtime_fees",
+                "it_bladder",
+                "ground_equipment_service_fees",
+                "secure_fees",
+                "flow_fee",
+                "general_automotive_merchandise",
+                "oil_filter",
+                "work_order",
+                "anti_freeze",
+                "washer_fluid",
+                "brake_fluid",
+                "federal_excise_tax_tires",
+                "tire_rotation",
+                "lube",
+                "inspection",
+                "labor",
+                "towing",
+                "road_service",
+                "vehicle_parts",
+                "preventative_maintenance",
+                "air_conditioning_service",
+                "exhaust_service",
+                "body_work",
+                "synthetic_oil",
+                "lamps",
+                "wipers",
+                "hoses",
+                "tire_related_wheel_balance_valve_stem",
+                "service_package",
+                "vehicle_parking",
+                "truck_tank_cleaning",
+                "other_lubricants",
+                "vehicle_fuel_additives_treatment_injected",
+                "vehicle_rental",
+                "air_filter",
+                "vehicle_preparation",
+                "fuel_system",
+                "miscellaneous_vehicle_products_services",
+                "general_dispensed_beverage",
+                "hot_dispensed_beverages",
+                "cold_dispensed_beverages",
+                "frozen_dispensed_beverages",
+                "other_dispensed_beverages",
+                "general_snacks",
+                "salty_snacks",
+                "alternative_snacks",
+                "sweet_snacks_packaged",
+                "general_candy",
+                "fluid_milk_products",
+                "packaged_ice_cream_novelties",
+                "other_dairy",
+                "groceries_edible",
+                "groceries_non_edible",
+                "groceries_perishable",
+                "bread_packaged",
+                "frozen_foods",
+                "general_alcohol",
+                "beer_non_alcoholic",
+                "wine",
+                "liquor",
+                "general_deli",
+                "packaged_sandwiches_deli_products",
+                "prepared_foods",
+                "deli_items",
+                "general_foodservice",
+                "general_lottery",
+                "lottery_instant",
+                "lottery_online",
+                "lottery_other",
+                "general_money_order",
+                "money_order_vendor_payment",
+                "money_order_payroll_check",
+                "money_order_gift_certificate",
+                "money_order_refund_check",
+                "money_order_official_check",
+                "money_order_rebate_check",
+                "money_order_dividend_check",
+                "money_order_utility_check",
+                "general_store_service",
+                "home_delivery",
+                "prepaid_cards_purchase",
+                "prepaid_cards_activation_recharge",
+                "membership_loyalty",
+                "general_publications",
+                "pin_activate_prepaid_card",
+                "pin_return_prepaid_card",
+                "enable_device_handset_unlock",
+                "disable_device_handset_lock",
+                "third_party_prepaid_card_activate",
+                "third_party_prepaid_card_reload",
+                "financial_prepaid_card_activate",
+                "financial_prepaid_card_reload",
+                "proprietary_prepaid_card_activate",
+                "proprietary_prepaid_card_reload",
+                "general_purpose_activate",
+                "general_purpose_reload",
+                "real_time_recharge",
+                "wireless_real_time_recharge",
+                "single_payee_bill_pay",
+                "multiple_payee_bill_pay",
+                "packaged_diesel_exhaust_fluid",
+                "packaged_b99",
+                "packaged_b100",
+                "packaged_additive",
+                "packaged_kerosene",
+                "packaged_propane",
+                "miscellaneous_packaged_fuels",
+                "marine_service",
+                "marine_labor",
+                "marine_work_order",
+                "launch_fee",
+                "slip_rental",
+                "miscellaneous_marine_products_services",
+                "scales",
+                "shower",
+                "tire_repair",
+                "lodging",
+                "wash_out",
+                "trailer_wash",
+                "recreational_vehicle_dump_fee",
+                "electric_vehicle_charging_fee",
+                "electric_vehicle_battery_exchanges",
+                "toll_payments",
+                "self_service_car_wash",
+                "car_care_detailing",
+                "cannabidiol",
+                "discount",
+                "coupon",
+                "lottery_pay_out_instant",
+                "lottery_pay_out_online",
+                "lottery_pay_out_other",
+                "split_tender",
+                "tax_discount_forgiven",
+                "local_discount",
+                "point_of_sale_loyalty_reserved_discount",
+                "bottle_deposit_refund",
+                "miscellaneous_negative_administrative",
+                "tax",
+                "cash_back",
+                "cash_back_fee",
+                "fee",
+                "miscellaneous_aviation_tax",
+                "canadian_goods_and_services_tax_or_harmonized_sales_tax_or_value_added_tax",
+                "canadian_provincial_sales_tax_or_quebec_sales_tax_or_value_added_tax",
+                "swt_rate_canadian",
+                "jet_federal_excise_tax",
+                "aviation_gasoline_federal_excise_tax",
+                "charity",
+                "gratuity",
+                "bottle_deposit",
+                "miscellaneous_administrative",
+                "general_merchandise",
+                "general_ice",
+                "general_tobacco",
+                "cigarettes",
+                "tobacco_other",
+                "general_packaged_beverage",
+                "packaged_beverages_non_alcoholic",
+                "packaged_juice",
+                "other_packaged_beverages",
+                "unknown",
+            ]
+        ]
+    ] = None
+    """The non-fuel products and services purchased, as reported by the merchant."""
+
     odometer_reading: Optional[int] = None
     """The odometer reading reported by the merchant."""
 
@@ -7556,6 +8043,7 @@ class ElementCardSettlementSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -7633,6 +8121,9 @@ class ElementCardSettlementSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -8289,6 +8780,7 @@ class ElementCardValidationSchemeFee(BaseModel):
         "visa_corporate_acceptance_fee",
         "visa_consumer_debit_acceptance_fee",
         "visa_business_debit_acceptance_fee",
+        "visa_business_credit_acceptance_fee",
         "visa_purchasing_acceptance_fee",
         "visa_purchase_domestic",
         "visa_purchase_international",
@@ -8366,6 +8858,9 @@ class ElementCardValidationSchemeFee(BaseModel):
       Prepaid, Credit, Charge, or Deferred Debit card transactions. The cashback
       portion is included in the sales volume calculation with the exception of a
       Debit and Prepaid card transactions.
+    - `visa_business_credit_acceptance_fee` - The Business Credit Acceptance Fee is
+      charged to issuers and is based on the monthly sales volume on Business Credit
+      card transactions.
     - `visa_purchasing_acceptance_fee` - The Purchasing Card Acceptance Fee is
       charged to issuers and is based on the monthly sales volume on Commercial and
       Government Debit, Prepaid, Credit, Charge, or Deferred Debit card
@@ -8752,7 +9247,11 @@ class Element(BaseModel):
     This field will be present in the JSON response if and only if `category` is
     equal to `card_financial`. Card Financials are card transactions that have
     cleared and settled. Unlike a Card Settlement, which clears a previous
-    authorization, a Card Financial is authorized and cleared in a single message.
+    authorization, a Card Financial is usually authorized and cleared in a single
+    message. On single-message networks, an acquirer can instead send an
+    authorization followed by a non-declinable advice to complete it. In that case,
+    the Card Financial has an `actioner` of `network` and completes the earlier Card
+    Authorization on the same Card Payment.
     """
 
     card_fuel_confirmation: Optional[ElementCardFuelConfirmation] = None
