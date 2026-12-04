@@ -104,6 +104,14 @@ from .wire_transfers import (
     WireTransfersResourceWithStreamingResponse,
     AsyncWireTransfersResourceWithStreamingResponse,
 )
+from .card_financials import (
+    CardFinancialsResource,
+    AsyncCardFinancialsResource,
+    CardFinancialsResourceWithRawResponse,
+    AsyncCardFinancialsResourceWithRawResponse,
+    CardFinancialsResourceWithStreamingResponse,
+    AsyncCardFinancialsResourceWithStreamingResponse,
+)
 from .card_increments import (
     CardIncrementsResource,
     AsyncCardIncrementsResource,
@@ -127,6 +135,14 @@ from .card_settlements import (
     AsyncCardSettlementsResourceWithRawResponse,
     CardSettlementsResourceWithStreamingResponse,
     AsyncCardSettlementsResourceWithStreamingResponse,
+)
+from .card_validations import (
+    CardValidationsResource,
+    AsyncCardValidationsResource,
+    CardValidationsResourceWithRawResponse,
+    AsyncCardValidationsResourceWithRawResponse,
+    CardValidationsResourceWithStreamingResponse,
+    AsyncCardValidationsResourceWithStreamingResponse,
 )
 from .fednow_transfers import (
     FednowTransfersResource,
@@ -330,6 +346,18 @@ __all__ = [
     "AsyncCardBalanceInquiriesResourceWithRawResponse",
     "CardBalanceInquiriesResourceWithStreamingResponse",
     "AsyncCardBalanceInquiriesResourceWithStreamingResponse",
+    "CardValidationsResource",
+    "AsyncCardValidationsResource",
+    "CardValidationsResourceWithRawResponse",
+    "AsyncCardValidationsResourceWithRawResponse",
+    "CardValidationsResourceWithStreamingResponse",
+    "AsyncCardValidationsResourceWithStreamingResponse",
+    "CardFinancialsResource",
+    "AsyncCardFinancialsResource",
+    "CardFinancialsResourceWithRawResponse",
+    "AsyncCardFinancialsResourceWithRawResponse",
+    "CardFinancialsResourceWithStreamingResponse",
+    "AsyncCardFinancialsResourceWithStreamingResponse",
     "CardAuthorizationExpirationsResource",
     "AsyncCardAuthorizationExpirationsResource",
     "CardAuthorizationExpirationsResourceWithRawResponse",
