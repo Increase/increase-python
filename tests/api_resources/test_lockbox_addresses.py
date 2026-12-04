@@ -30,6 +30,7 @@ class TestLockboxAddresses:
     def test_method_create_with_all_params(self, client: Increase) -> None:
         lockbox_address = client.lockbox_addresses.create(
             description="Lockbox Address 1",
+            state="TX",
         )
         assert_matches_type(LockboxAddress, lockbox_address, path=["response"])
 
@@ -189,6 +190,7 @@ class TestAsyncLockboxAddresses:
     async def test_method_create_with_all_params(self, async_client: AsyncIncrease) -> None:
         lockbox_address = await async_client.lockbox_addresses.create(
             description="Lockbox Address 1",
+            state="TX",
         )
         assert_matches_type(LockboxAddress, lockbox_address, path=["response"])
 
