@@ -48,6 +48,7 @@ class LockboxAddressesResource(SyncAPIResource):
         self,
         *,
         description: str | Omit = omit,
+        state: Literal["TX", "CA", "GA", "FL", "DC", "IN"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -66,6 +67,16 @@ class LockboxAddressesResource(SyncAPIResource):
         Args:
           description: The description you choose for the Lockbox Address.
 
+          state: The two-letter United States Postal Service (USPS) abbreviation for the state
+              the Lockbox Address should be located in.
+
+              - `TX` - Texas
+              - `CA` - California
+              - `GA` - Georgia
+              - `FL` - Florida
+              - `DC` - District of Columbia
+              - `IN` - Indiana
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -79,7 +90,11 @@ class LockboxAddressesResource(SyncAPIResource):
         return self._post(
             "/lockbox_addresses",
             body=maybe_transform(
-                {"description": description}, lockbox_address_create_params.LockboxAddressCreateParams
+                {
+                    "description": description,
+                    "state": state,
+                },
+                lockbox_address_create_params.LockboxAddressCreateParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -269,6 +284,7 @@ class AsyncLockboxAddressesResource(AsyncAPIResource):
         self,
         *,
         description: str | Omit = omit,
+        state: Literal["TX", "CA", "GA", "FL", "DC", "IN"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -287,6 +303,16 @@ class AsyncLockboxAddressesResource(AsyncAPIResource):
         Args:
           description: The description you choose for the Lockbox Address.
 
+          state: The two-letter United States Postal Service (USPS) abbreviation for the state
+              the Lockbox Address should be located in.
+
+              - `TX` - Texas
+              - `CA` - California
+              - `GA` - Georgia
+              - `FL` - Florida
+              - `DC` - District of Columbia
+              - `IN` - Indiana
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -300,7 +326,11 @@ class AsyncLockboxAddressesResource(AsyncAPIResource):
         return await self._post(
             "/lockbox_addresses",
             body=await async_maybe_transform(
-                {"description": description}, lockbox_address_create_params.LockboxAddressCreateParams
+                {
+                    "description": description,
+                    "state": state,
+                },
+                lockbox_address_create_params.LockboxAddressCreateParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
