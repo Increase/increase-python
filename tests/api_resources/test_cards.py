@@ -55,7 +55,7 @@ class TestCards:
                             {
                                 "interval": "all_time",
                                 "settlement_amount": 0,
-                                "merchant_category_codes": [{"code": "x"}],
+                                "merchant_category_codes": [{"code": "0253"}],
                             }
                         ]
                     },
@@ -184,7 +184,7 @@ class TestCards:
                             {
                                 "interval": "all_time",
                                 "settlement_amount": 0,
-                                "merchant_category_codes": [{"code": "x"}],
+                                "merchant_category_codes": [{"code": "0253"}],
                             }
                         ]
                     },
@@ -519,7 +519,7 @@ class TestAsyncCards:
                             {
                                 "interval": "all_time",
                                 "settlement_amount": 0,
-                                "merchant_category_codes": [{"code": "x"}],
+                                "merchant_category_codes": [{"code": "0253"}],
                             }
                         ]
                     },
@@ -648,7 +648,7 @@ class TestAsyncCards:
                             {
                                 "interval": "all_time",
                                 "settlement_amount": 0,
-                                "merchant_category_codes": [{"code": "x"}],
+                                "merchant_category_codes": [{"code": "0253"}],
                             }
                         ]
                     },
