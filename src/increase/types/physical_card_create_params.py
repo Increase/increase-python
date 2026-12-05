@@ -20,6 +20,9 @@ class PhysicalCardCreateParams(TypedDict, total=False):
     shipment: Required[Shipment]
     """The details used to ship this physical card."""
 
+    company_name: str
+    """The company name to print on the back of the physical card."""
+
     physical_card_profile_id: str
     """The physical card profile to use for this physical card.
 
@@ -94,9 +97,9 @@ class Shipment(TypedDict, total=False):
     schedule: Literal["next_day", "same_day"]
     """When this physical card should be produced by the card printer.
 
-    The default timeline is the day after the card printer receives the order,
-    except for `FEDEX_PRIORITY_OVERNIGHT` cards, which default to `SAME_DAY`. To use
-    faster production methods, please reach out to
+    The default timeline is the day after the card printer receives the order for
+    `usps` cards, and the same day for all other shipping methods. To use faster
+    production methods, please reach out to
     [support@increase.com](mailto:support@increase.com).
 
     - `next_day` - The physical card will be shipped one business day after the
