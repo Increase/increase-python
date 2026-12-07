@@ -29,7 +29,7 @@ class TestPrograms:
         program = client.simulations.programs.create(
             name="For Benefit Of",
             bank="core_bank",
-            lending_maximum_extendable_credit=0,
+            lending_maximum_extendable_credit=1,
             loan_accounts_require_loan_offers=True,
             reserve_account_id="reserve_account_id",
         )
@@ -76,7 +76,7 @@ class TestAsyncPrograms:
         program = await async_client.simulations.programs.create(
             name="For Benefit Of",
             bank="core_bank",
-            lending_maximum_extendable_credit=0,
+            lending_maximum_extendable_credit=1,
             loan_accounts_require_loan_offers=True,
             reserve_account_id="reserve_account_id",
         )
