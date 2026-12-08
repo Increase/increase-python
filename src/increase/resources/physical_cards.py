@@ -50,6 +50,7 @@ class PhysicalCardsResource(SyncAPIResource):
         card_id: str,
         cardholder: physical_card_create_params.Cardholder,
         shipment: physical_card_create_params.Shipment,
+        company_name: str | Omit = omit,
         physical_card_profile_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -72,6 +73,8 @@ class PhysicalCardsResource(SyncAPIResource):
 
           shipment: The details used to ship this physical card.
 
+          company_name: The company name to print on the back of the physical card.
+
           physical_card_profile_id: The physical card profile to use for this physical card. The latest default
               physical card profile will be used if not provided.
 
@@ -92,6 +95,7 @@ class PhysicalCardsResource(SyncAPIResource):
                     "card_id": card_id,
                     "cardholder": cardholder,
                     "shipment": shipment,
+                    "company_name": company_name,
                     "physical_card_profile_id": physical_card_profile_id,
                 },
                 physical_card_create_params.PhysicalCardCreateParams,
@@ -281,6 +285,7 @@ class AsyncPhysicalCardsResource(AsyncAPIResource):
         card_id: str,
         cardholder: physical_card_create_params.Cardholder,
         shipment: physical_card_create_params.Shipment,
+        company_name: str | Omit = omit,
         physical_card_profile_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -303,6 +308,8 @@ class AsyncPhysicalCardsResource(AsyncAPIResource):
 
           shipment: The details used to ship this physical card.
 
+          company_name: The company name to print on the back of the physical card.
+
           physical_card_profile_id: The physical card profile to use for this physical card. The latest default
               physical card profile will be used if not provided.
 
@@ -323,6 +330,7 @@ class AsyncPhysicalCardsResource(AsyncAPIResource):
                     "card_id": card_id,
                     "cardholder": cardholder,
                     "shipment": shipment,
+                    "company_name": company_name,
                     "physical_card_profile_id": physical_card_profile_id,
                 },
                 physical_card_create_params.PhysicalCardCreateParams,
