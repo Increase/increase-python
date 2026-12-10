@@ -24,6 +24,7 @@ __all__ = [
     "PhysicalCheckReturnAddress",
     "PhysicalCheckSignature",
     "PhysicalCheckTrackingUpdate",
+    "ReturnedToSender",
     "StopPaymentRequest",
     "Submission",
     "SubmissionSubmittedAddress",
@@ -325,6 +326,19 @@ class PhysicalCheck(BaseModel):
         __pydantic_extra__: Dict[str, object]
 
 
+class ReturnedToSender(BaseModel):
+    """
+    If the check cannot be delivered and is returned to an Increase-managed return address, this will contain additional details.
+    """
+
+    scan_file_id: str
+    """A scan of the returned check and its envelope.
+
+    Occasionally, this will include information related to a forwarding address or
+    alternate instructions to process the payment.
+    """
+
+
 class StopPaymentRequest(BaseModel):
     """
     After a stop-payment is requested on the check, this will contain supplemental details.
@@ -556,6 +570,12 @@ class CheckTransfer(BaseModel):
 
     Will be present if and only if `fulfillment_method` is equal to
     `physical_check`.
+    """
+
+    returned_to_sender: Optional[ReturnedToSender] = None
+    """
+    If the check cannot be delivered and is returned to an Increase-managed return
+    address, this will contain additional details.
     """
 
     routing_number: str
