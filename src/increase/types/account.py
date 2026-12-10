@@ -29,13 +29,11 @@ class Loan(BaseModel):
     statement_day_of_month: int
     """The day of the month on which the loan statement is generated."""
 
-    statement_payment_type: Literal["balance", "interest_until_maturity"]
+    statement_payment_type: Literal["balance"]
     """The type of payment for the loan.
 
     - `balance` - The borrower must pay the full balance of the loan at the end of
       the statement period.
-    - `interest_until_maturity` - The borrower must pay the accrued interest at the
-      end of the statement period.
     """
 
 
