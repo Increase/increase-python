@@ -84,6 +84,8 @@ _CategoryReservedKeywords = TypedDict(
                 "blockchain_offramp_transfer_settlement",
                 "uk_faster_payment_system_transfer_acceptance",
                 "sepa_instant_transfer_acceptance",
+                "loan_purchase",
+                "loan_distribution",
                 "other",
             ]
         ],
