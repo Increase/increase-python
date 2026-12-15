@@ -97,6 +97,8 @@ __all__ = [
     "SourceInboundWireTransferReversal",
     "SourceInterestPayment",
     "SourceInternalSource",
+    "SourceLoanDistribution",
+    "SourceLoanPurchase",
     "SourceOther",
     "SourceRealTimePaymentsTransferAcknowledgement",
     "SourceSampleFunds",
@@ -118,10 +120,18 @@ class SourceAccountRevenuePayment(BaseModel):
     """The account on which the account revenue was accrued."""
 
     period_end: datetime
-    """The end of the period for which this transaction paid account revenue."""
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+    period this payment covers. This is the last second of the month, 23:59:59 UTC,
+    and the period includes it.
+    """
 
     period_start: datetime
-    """The start of the period for which this transaction paid account revenue."""
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+    period this payment covers. Periods are calendar months in UTC, so this is
+    midnight UTC on the first of the month.
+    """
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
@@ -3140,10 +3150,18 @@ class SourceCardRevenuePayment(BaseModel):
     """
 
     period_end: datetime
-    """The end of the period for which this transaction paid interest."""
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+    period this payment covers. The period runs up to, but not including, this time,
+    which is midnight UTC on the first of the following month.
+    """
 
     period_start: datetime
-    """The start of the period for which this transaction paid interest."""
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+    period this payment covers. Periods are calendar months in UTC, so this is
+    midnight UTC on the first of the month.
+    """
 
     transacted_on_account_id: Optional[str] = None
     """The account the card belonged to."""
@@ -4648,10 +4666,18 @@ class SourceCashbackPayment(BaseModel):
     """
 
     period_end: datetime
-    """The end of the period for which this transaction paid cashback."""
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+    period this payment covers. This is the last second of the month, 23:59:59 UTC,
+    and the period includes it.
+    """
 
     period_start: datetime
-    """The start of the period for which this transaction paid cashback."""
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+    period this payment covers. Periods are calendar months in UTC, so this is
+    midnight UTC on the first of the month.
+    """
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
@@ -5560,10 +5586,18 @@ class SourceInterestPayment(BaseModel):
     """
 
     period_end: datetime
-    """The end of the period for which this transaction paid interest."""
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the end of the
+    period this payment covers. This is the last second of the month, 23:59:59 UTC,
+    and the period includes it.
+    """
 
     period_start: datetime
-    """The start of the period for which this transaction paid interest."""
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time of the start of the
+    period this payment covers. Periods are calendar months in UTC, so this is
+    midnight UTC on the first of the month.
+    """
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
@@ -5641,6 +5675,89 @@ class SourceInternalSource(BaseModel):
     - `sample_funds` - Sample funds
     - `sample_funds_return` - Sample funds return
     """
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
+class SourceLoanDistribution(BaseModel):
+    """A Loan Distribution object.
+
+    This field will be present in the JSON response if and only if `category` is equal to `loan_distribution`. A Loan Distribution returns collected funds on purchased receivables to the owner of those receivables.
+    """
+
+    id: str
+    """The Loan Distribution identifier."""
+
+    amount: int
+    """The amount of the distribution in the minor unit of the currency.
+
+    For dollars, this is cents.
+    """
+
+    created_at: datetime
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+    the Loan Distribution was created.
+    """
+
+    destination_account_id: str
+    """The identifier of the Account the funds were distributed to."""
+
+    loan_account_id: str
+    """The identifier of the loan Account the distribution relates to."""
+
+    transaction_id: Optional[str] = None
+    """The identifier of the Transaction created on the destination Account."""
+
+    type: Literal["loan_distribution"]
+    """A constant representing the object's type.
+
+    For this resource it will always be `loan_distribution`.
+    """
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
+class SourceLoanPurchase(BaseModel):
+    """A Loan Purchase Offer Purchase object.
+
+    This field will be present in the JSON response if and only if `category` is equal to `loan_purchase`. A Loan Purchase Offer Purchase is created when a Loan Purchase Offer is purchased. Increase moves the funds out of the source Account.
+    """
+
+    loan_purchase_offer_id: str
+    """The identifier of the Loan Purchase Offer that was purchased."""
+
+    purchased_at: datetime
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+    the Loan Purchase Offer was purchased.
+    """
+
+    source_account_id: str
+    """The identifier of the Account that funded the purchase."""
+
+    transaction_id: str
+    """The identifier of the Transaction created on the source Account."""
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
@@ -5901,6 +6018,8 @@ class Source(BaseModel):
         "blockchain_offramp_transfer_settlement",
         "uk_faster_payment_system_transfer_acceptance",
         "sepa_instant_transfer_acceptance",
+        "loan_purchase",
+        "loan_distribution",
         "other",
     ]
     """The type of the resource.
@@ -5998,6 +6117,10 @@ class Source(BaseModel):
       `uk_faster_payment_system_transfer_acceptance` object.
     - `sepa_instant_transfer_acceptance` - SEPA Instant Transfer Acceptance: details
       will be under the `sepa_instant_transfer_acceptance` object.
+    - `loan_purchase` - Loan Purchase Offer Purchase: details will be under the
+      `loan_purchase` object.
+    - `loan_distribution` - Loan Distribution: details will be under the
+      `loan_distribution` object.
     - `other` - The Transaction was made for an undocumented or deprecated reason.
     """
 
@@ -6307,6 +6430,22 @@ class Source(BaseModel):
     This field will be present in the JSON response if and only if `category` is
     equal to `internal_source`. A transaction between the user and Increase. See the
     `reason` attribute for more information.
+    """
+
+    loan_distribution: Optional[SourceLoanDistribution] = None
+    """A Loan Distribution object.
+
+    This field will be present in the JSON response if and only if `category` is
+    equal to `loan_distribution`. A Loan Distribution returns collected funds on
+    purchased receivables to the owner of those receivables.
+    """
+
+    loan_purchase: Optional[SourceLoanPurchase] = None
+    """A Loan Purchase Offer Purchase object.
+
+    This field will be present in the JSON response if and only if `category` is
+    equal to `loan_purchase`. A Loan Purchase Offer Purchase is created when a Loan
+    Purchase Offer is purchased. Increase moves the funds out of the source Account.
     """
 
     other: Optional[SourceOther] = None

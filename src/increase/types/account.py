@@ -29,14 +29,24 @@ class Loan(BaseModel):
     statement_day_of_month: int
     """The day of the month on which the loan statement is generated."""
 
-    statement_payment_type: Literal["balance", "interest_until_maturity"]
+    statement_payment_type: Literal["balance"]
     """The type of payment for the loan.
 
     - `balance` - The borrower must pay the full balance of the loan at the end of
       the statement period.
-    - `interest_until_maturity` - The borrower must pay the accrued interest at the
-      end of the statement period.
     """
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
 
 
 class Account(BaseModel):
