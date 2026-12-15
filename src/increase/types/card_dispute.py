@@ -80,6 +80,7 @@ __all__ = [
     "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedDelayedReturned",
     "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedDeliveredToWrongLocation",
     "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedMerchantCancellation",
+    "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNeverDelivered",
     "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNoCancellation",
     "VisaUserSubmissionChargebackConsumerNonReceiptOfCash",
     "VisaUserSubmissionChargebackConsumerOriginalCreditTransactionNotAccepted",
@@ -1731,6 +1732,12 @@ class VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedMerchantCancella
     """Canceled at."""
 
 
+class VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNeverDelivered(BaseModel):
+    """Never delivered. Present if and only if `delivery_issue` is `never_delivered`."""
+
+    pass
+
+
 class VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNoCancellation(BaseModel):
     """No cancellation.
 
@@ -1777,11 +1784,15 @@ class VisaUserSubmissionChargebackConsumerMerchandiseNotReceived(BaseModel):
     Present if and only if `delivery_issue` is `delivered_to_wrong_location`.
     """
 
-    delivery_issue: Literal["delayed", "delivered_to_wrong_location"]
+    delivery_issue: Literal["delayed", "delivered_to_wrong_location", "never_delivered"]
     """Delivery issue.
 
-    - `delayed` - Delayed.
-    - `delivered_to_wrong_location` - Delivered to wrong location.
+    - `delayed` - The merchandise was delivered, but after the last expected receipt
+      date.
+    - `delivered_to_wrong_location` - The merchandise was delivered to a location
+      other than the one agreed with the merchant.
+    - `never_delivered` - The merchandise was not delivered by the last expected
+      receipt date.
     """
 
     last_expected_receipt_at: date
@@ -1801,6 +1812,9 @@ class VisaUserSubmissionChargebackConsumerMerchandiseNotReceived(BaseModel):
     - `attempted` - Attempted.
     - `prohibited_by_local_law` - Prohibited by local law.
     """
+
+    never_delivered: Optional[VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNeverDelivered] = None
+    """Never delivered. Present if and only if `delivery_issue` is `never_delivered`."""
 
     no_cancellation: Optional[VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNoCancellation] = None
     """No cancellation.
