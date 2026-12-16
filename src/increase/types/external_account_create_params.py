@@ -12,7 +12,7 @@ class ExternalAccountCreateParams(TypedDict, total=False):
     """The account number for the destination account."""
 
     description: Required[str]
-    """The name you choose for the Account."""
+    """The description you choose to give the external account."""
 
     routing_number: Required[str]
     """

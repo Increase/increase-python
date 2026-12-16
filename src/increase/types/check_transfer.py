@@ -179,13 +179,13 @@ class PhysicalCheckReturnAddress(BaseModel):
     """The return address to be printed on the check."""
 
     city: str
-    """The city of the check's destination."""
+    """The city of the return address."""
 
     line1: str
-    """The street address of the check's destination."""
+    """The first line of the return address."""
 
     line2: Optional[str] = None
-    """The second line of the address of the check's destination."""
+    """The second line of the return address."""
 
     name: str
     """The name component of the check's return address."""
@@ -197,10 +197,10 @@ class PhysicalCheckReturnAddress(BaseModel):
     """
 
     postal_code: str
-    """The postal code of the check's destination."""
+    """The postal code of the return address."""
 
     state: str
-    """The state of the check's destination."""
+    """The state of the return address."""
 
 
 class PhysicalCheckSignature(BaseModel):
@@ -277,15 +277,17 @@ class PhysicalCheck(BaseModel):
     """The descriptor that will be printed on the letter included with the check."""
 
     payee: List[PhysicalCheckPayee]
-    """The payee of the check.
+    """Identifies who the check is payable to.
 
-    This will be printed in the Pay to the Order Of portion of the check.
+    Each element represents a line. The lines are printed in the Pay to the Order Of
+    section of the check.
     """
 
     payer: List[PhysicalCheckPayer]
-    """The payer of the check.
+    """Identifies who is paying the check.
 
-    This will be printed on the top-left portion of the check.
+    Each element represents a line. The lines are printed in the top-left corner of
+    the check.
     """
 
     physical_check_batch_id: Optional[str] = None

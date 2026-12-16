@@ -31,6 +31,7 @@ __all__ = [
     "SourceCardAuthorizationNetworkDetails",
     "SourceCardAuthorizationNetworkDetailsPulse",
     "SourceCardAuthorizationNetworkDetailsVisa",
+    "SourceCardAuthorizationNetworkDetailsVisaFleet",
     "SourceCardAuthorizationNetworkIdentifiers",
     "SourceCardAuthorizationSchemeFee",
     "SourceCardAuthorizationVerification",
@@ -420,6 +421,19 @@ class SourceCardAuthorizationNetworkDetailsPulse(BaseModel):
     pass
 
 
+class SourceCardAuthorizationNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class SourceCardAuthorizationNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -469,6 +483,13 @@ class SourceCardAuthorizationNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[SourceCardAuthorizationNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -636,8 +657,8 @@ class SourceCardAuthorizationSchemeFee(BaseModel):
 
     currency: Literal["USD"]
     """
-    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-    reimbursement.
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+    currency.
 
     - `USD` - US Dollar (USD)
     """
@@ -1352,7 +1373,7 @@ class SourceInboundWireTransferReversal(BaseModel):
 
 class SourceOther(BaseModel):
     """
-    If the category of this Transaction source is equal to `other`, this field will contain an empty object, otherwise it will contain null.
+    If the category of this object is equal to `other`, this field will contain an empty object, otherwise it will contain null.
     """
 
     pass
@@ -1662,8 +1683,8 @@ class Source(BaseModel):
 
     other: Optional[SourceOther] = None
     """
-    If the category of this Transaction source is equal to `other`, this field will
-    contain an empty object, otherwise it will contain null.
+    If the category of this object is equal to `other`, this field will contain an
+    empty object, otherwise it will contain null.
     """
 
     real_time_payments_transfer_instruction: Optional[SourceRealTimePaymentsTransferInstruction] = None

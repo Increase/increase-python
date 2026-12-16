@@ -38,6 +38,7 @@ __all__ = [
     "SourceCardFinancialNetworkDetails",
     "SourceCardFinancialNetworkDetailsPulse",
     "SourceCardFinancialNetworkDetailsVisa",
+    "SourceCardFinancialNetworkDetailsVisaFleet",
     "SourceCardFinancialNetworkIdentifiers",
     "SourceCardFinancialSchemeFee",
     "SourceCardFinancialVerification",
@@ -153,7 +154,7 @@ class SourceAccountTransferIntention(BaseModel):
     """
 
     amount: int
-    """The pending amount in the minor unit of the transaction's currency.
+    """The amount in the minor unit of the transaction's currency.
 
     For dollars, for example, this is cents.
     """
@@ -176,7 +177,7 @@ class SourceAccountTransferIntention(BaseModel):
     """The identifier of the Account from where the Account Transfer was sent."""
 
     transfer_id: str
-    """The identifier of the Account Transfer that led to this Pending Transaction."""
+    """The identifier of the Account Transfer that led to this Transaction."""
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
@@ -272,7 +273,7 @@ class SourceACHTransferReturn(BaseModel):
     created_at: datetime
     """
     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-    the transfer was created.
+    the return was created.
     """
 
     raw_return_reason_code: str
@@ -1007,6 +1008,19 @@ class SourceCardFinancialNetworkDetailsPulse(BaseModel):
     pass
 
 
+class SourceCardFinancialNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class SourceCardFinancialNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -1056,6 +1070,13 @@ class SourceCardFinancialNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[SourceCardFinancialNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -1223,8 +1244,8 @@ class SourceCardFinancialSchemeFee(BaseModel):
 
     currency: Literal["USD"]
     """
-    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-    reimbursement.
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+    currency.
 
     - `USD` - US Dollar (USD)
     """
@@ -1503,7 +1524,7 @@ class SourceCardFinancial(BaseModel):
     """
 
     amount: int
-    """The pending amount in the minor unit of the transaction's currency.
+    """The amount in the minor unit of the transaction's currency.
 
     For dollars, for example, this is cents.
     """
@@ -1588,7 +1609,7 @@ class SourceCardFinancial(BaseModel):
     """
 
     presentment_amount: int
-    """The pending amount in the minor unit of the transaction's presentment currency."""
+    """The amount in the minor unit of the transaction's presentment currency."""
 
     presentment_currency: str
     """
@@ -1782,7 +1803,7 @@ class SourceCardRefundNetworkIdentifiers(BaseModel):
     """
 
     acquirer_reference_number: str
-    """A globally unique identifier for this settlement."""
+    """A globally unique identifier for this refund."""
 
     authorization_identification_response: Optional[str] = None
     """
@@ -2816,7 +2837,7 @@ class SourceCardRefundPurchaseDetails(BaseModel):
 
     national_tax_currency: Optional[str] = None
     """
-    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
     assessed.
     """
 
@@ -2859,8 +2880,8 @@ class SourceCardRefundSchemeFee(BaseModel):
 
     currency: Literal["USD"]
     """
-    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-    reimbursement.
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+    currency.
 
     - `USD` - US Dollar (USD)
     """
@@ -3251,7 +3272,7 @@ class SourceCardSettlementInterchange(BaseModel):
 
 
 class SourceCardSettlementNetworkIdentifiers(BaseModel):
-    """Network-specific identifiers for this refund."""
+    """Network-specific identifiers for this settlement."""
 
     acquirer_business_id: str
     """
@@ -4294,7 +4315,7 @@ class SourceCardSettlementPurchaseDetails(BaseModel):
 
     national_tax_currency: Optional[str] = None
     """
-    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the local tax
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the national tax
     assessed.
     """
 
@@ -4337,8 +4358,8 @@ class SourceCardSettlementSchemeFee(BaseModel):
 
     currency: Literal["USD"]
     """
-    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee
-    reimbursement.
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fee's
+    currency.
 
     - `USD` - US Dollar (USD)
     """
@@ -4589,7 +4610,7 @@ class SourceCardSettlement(BaseModel):
     """
 
     network_identifiers: SourceCardSettlementNetworkIdentifiers
-    """Network-specific identifiers for this refund."""
+    """Network-specific identifiers for this settlement."""
 
     pending_transaction_id: Optional[str] = None
     """The identifier of the Pending Transaction associated with this Transaction."""
@@ -5774,7 +5795,7 @@ class SourceLoanPurchase(BaseModel):
 
 class SourceOther(BaseModel):
     """
-    If the category of this Transaction source is equal to `other`, this field will contain an empty object, otherwise it will contain null.
+    If the category of this object is equal to `other`, this field will contain an empty object, otherwise it will contain null.
     """
 
     pass
@@ -6020,6 +6041,8 @@ class Source(BaseModel):
         "sepa_instant_transfer_acceptance",
         "loan_purchase",
         "loan_distribution",
+        "loan_draw",
+        "loan_payment",
         "other",
     ]
     """The type of the resource.
@@ -6121,6 +6144,10 @@ class Source(BaseModel):
       `loan_purchase` object.
     - `loan_distribution` - Loan Distribution: details will be under the
       `loan_distribution` object.
+    - `loan_draw` - Loan Draw Account Settlement: details will be under the
+      `loan_draw` object.
+    - `loan_payment` - Loan Payment Account Settlement: details will be under the
+      `loan_payment` object.
     - `other` - The Transaction was made for an undocumented or deprecated reason.
     """
 
@@ -6440,6 +6467,22 @@ class Source(BaseModel):
     purchased receivables to the owner of those receivables.
     """
 
+    loan_draw: Optional[Dict[str, object]] = None
+    """A Loan Draw Account Settlement object.
+
+    This field will be present in the JSON response if and only if `category` is
+    equal to `loan_draw`. A Loan Draw Account Settlement is created when a Loan Draw
+    deposits funds into an Account.
+    """
+
+    loan_payment: Optional[Dict[str, object]] = None
+    """A Loan Payment Account Settlement object.
+
+    This field will be present in the JSON response if and only if `category` is
+    equal to `loan_payment`. A Loan Payment Account Settlement is created when a
+    Loan Payment moves funds out of an Account.
+    """
+
     loan_purchase: Optional[SourceLoanPurchase] = None
     """A Loan Purchase Offer Purchase object.
 
@@ -6450,8 +6493,8 @@ class Source(BaseModel):
 
     other: Optional[SourceOther] = None
     """
-    If the category of this Transaction source is equal to `other`, this field will
-    contain an empty object, otherwise it will contain null.
+    If the category of this object is equal to `other`, this field will contain an
+    empty object, otherwise it will contain null.
     """
 
     real_time_payments_transfer_acknowledgement: Optional[SourceRealTimePaymentsTransferAcknowledgement] = None

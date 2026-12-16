@@ -397,7 +397,7 @@ class Return(BaseModel):
     created_at: datetime.datetime
     """
     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-    the transfer was created.
+    the return was created.
     """
 
     raw_return_reason_code: str

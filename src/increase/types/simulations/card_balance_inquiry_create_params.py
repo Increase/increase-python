@@ -12,7 +12,7 @@ class CardBalanceInquiryCreateParams(TypedDict, total=False):
     """The balance amount in cents. The account balance will be used if not provided."""
 
     card_id: str
-    """The identifier of the Card to be authorized."""
+    """The identifier of the Card to make the balance inquiry on."""
 
     decline_reason: Literal[
         "account_closed",
@@ -76,7 +76,7 @@ class CardBalanceInquiryCreateParams(TypedDict, total=False):
     """
 
     digital_wallet_token_id: str
-    """The identifier of the Digital Wallet Token to be authorized."""
+    """The identifier of the Digital Wallet Token to make the balance inquiry on."""
 
     event_subscription_id: str
     """The identifier of the Event Subscription to use.
@@ -121,7 +121,7 @@ class CardBalanceInquiryCreateParams(TypedDict, total=False):
     """
 
     physical_card_id: str
-    """The identifier of the Physical Card to be authorized."""
+    """The identifier of the Physical Card to make the balance inquiry on."""
 
     terminal_id: str
     """

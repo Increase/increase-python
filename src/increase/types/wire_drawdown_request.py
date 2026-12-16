@@ -182,7 +182,7 @@ class WireDrawdownRequest(BaseModel):
     fulfillment_inbound_wire_transfer_id: Optional[str] = None
     """
     If the recipient fulfills the drawdown request by sending funds, then this will
-    be the identifier of the corresponding Transaction.
+    be the identifier of the corresponding Inbound Wire Transfer.
     """
 
     idempotency_key: Optional[str] = None

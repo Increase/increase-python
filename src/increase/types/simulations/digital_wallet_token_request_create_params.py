@@ -9,4 +9,4 @@ __all__ = ["DigitalWalletTokenRequestCreateParams"]
 
 class DigitalWalletTokenRequestCreateParams(TypedDict, total=False):
     card_id: Required[str]
-    """The identifier of the Card to be authorized."""
+    """The identifier of the Card to be added to a digital wallet."""

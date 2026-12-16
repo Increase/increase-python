@@ -81,7 +81,7 @@ class ProgramsResource(SyncAPIResource):
           loan_accounts_require_loan_offers: Whether opening a loan Account under this Program requires an accepted Loan
               Offer. Requires `lending_maximum_extendable_credit`. Defaults to `false`.
 
-          reserve_account_id: The identifier of the Account the Program should be added to.
+          reserve_account_id: The identifier of the Account to use as the Program's reserve account.
 
           extra_headers: Send extra headers
 
@@ -174,7 +174,7 @@ class AsyncProgramsResource(AsyncAPIResource):
           loan_accounts_require_loan_offers: Whether opening a loan Account under this Program requires an accepted Loan
               Offer. Requires `lending_maximum_extendable_credit`. Defaults to `false`.
 
-          reserve_account_id: The identifier of the Account the Program should be added to.
+          reserve_account_id: The identifier of the Account to use as the Program's reserve account.
 
           extra_headers: Send extra headers
 
