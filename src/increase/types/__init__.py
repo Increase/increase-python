@@ -48,6 +48,7 @@ from .event_subscription import EventSubscription as EventSubscription
 from .export_list_params import ExportListParams as ExportListParams
 from .file_create_params import FileCreateParams as FileCreateParams
 from .real_time_decision import RealTimeDecision as RealTimeDecision
+from .security_audit_log import SecurityAuditLog as SecurityAuditLog
 from .account_list_params import AccountListParams as AccountListParams
 from .ach_prenotification import ACHPrenotification as ACHPrenotification
 from .pending_transaction import PendingTransaction as PendingTransaction
@@ -128,6 +129,7 @@ from .card_push_transfer_list_params import CardPushTransferListParams as CardPu
 from .event_subscription_list_params import EventSubscriptionListParams as EventSubscriptionListParams
 from .external_account_create_params import ExternalAccountCreateParams as ExternalAccountCreateParams
 from .external_account_update_params import ExternalAccountUpdateParams as ExternalAccountUpdateParams
+from .security_audit_log_list_params import SecurityAuditLogListParams as SecurityAuditLogListParams
 from .ach_prenotification_list_params import ACHPrenotificationListParams as ACHPrenotificationListParams
 from .inbound_mail_item_action_params import InboundMailItemActionParams as InboundMailItemActionParams
 from .intrafi_exclusion_create_params import IntrafiExclusionCreateParams as IntrafiExclusionCreateParams
