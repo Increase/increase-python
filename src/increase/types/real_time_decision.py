@@ -36,6 +36,7 @@ __all__ = [
     "CardAuthorizationNetworkDetails",
     "CardAuthorizationNetworkDetailsPulse",
     "CardAuthorizationNetworkDetailsVisa",
+    "CardAuthorizationNetworkDetailsVisaFleet",
     "CardAuthorizationNetworkIdentifiers",
     "CardAuthorizationRequestDetails",
     "CardAuthorizationRequestDetailsIncrementalAuthorization",
@@ -60,6 +61,7 @@ __all__ = [
     "CardBalanceInquiryNetworkDetails",
     "CardBalanceInquiryNetworkDetailsPulse",
     "CardBalanceInquiryNetworkDetailsVisa",
+    "CardBalanceInquiryNetworkDetailsVisaFleet",
     "CardBalanceInquiryNetworkIdentifiers",
     "CardBalanceInquiryVerification",
     "CardBalanceInquiryVerificationCardVerificationCode",
@@ -744,6 +746,19 @@ class CardAuthorizationNetworkDetailsPulse(BaseModel):
     pass
 
 
+class CardAuthorizationNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class CardAuthorizationNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -793,6 +808,13 @@ class CardAuthorizationNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[CardAuthorizationNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -1527,6 +1549,19 @@ class CardBalanceInquiryNetworkDetailsPulse(BaseModel):
     pass
 
 
+class CardBalanceInquiryNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class CardBalanceInquiryNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -1576,6 +1611,13 @@ class CardBalanceInquiryNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[CardBalanceInquiryNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[

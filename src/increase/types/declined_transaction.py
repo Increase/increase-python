@@ -27,6 +27,7 @@ __all__ = [
     "SourceCardDeclineNetworkDetails",
     "SourceCardDeclineNetworkDetailsPulse",
     "SourceCardDeclineNetworkDetailsVisa",
+    "SourceCardDeclineNetworkDetailsVisaFleet",
     "SourceCardDeclineNetworkIdentifiers",
     "SourceCardDeclineSchemeFee",
     "SourceCardDeclineVerification",
@@ -362,6 +363,19 @@ class SourceCardDeclineNetworkDetailsPulse(BaseModel):
     pass
 
 
+class SourceCardDeclineNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class SourceCardDeclineNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -411,6 +425,13 @@ class SourceCardDeclineNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[SourceCardDeclineNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[

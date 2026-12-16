@@ -36,6 +36,7 @@ __all__ = [
     "ElementCardAuthorizationNetworkDetails",
     "ElementCardAuthorizationNetworkDetailsPulse",
     "ElementCardAuthorizationNetworkDetailsVisa",
+    "ElementCardAuthorizationNetworkDetailsVisaFleet",
     "ElementCardAuthorizationNetworkIdentifiers",
     "ElementCardAuthorizationSchemeFee",
     "ElementCardAuthorizationVerification",
@@ -58,6 +59,7 @@ __all__ = [
     "ElementCardBalanceInquiryNetworkDetails",
     "ElementCardBalanceInquiryNetworkDetailsPulse",
     "ElementCardBalanceInquiryNetworkDetailsVisa",
+    "ElementCardBalanceInquiryNetworkDetailsVisaFleet",
     "ElementCardBalanceInquiryNetworkIdentifiers",
     "ElementCardBalanceInquirySchemeFee",
     "ElementCardBalanceInquiryVerification",
@@ -79,6 +81,7 @@ __all__ = [
     "ElementCardDeclineNetworkDetails",
     "ElementCardDeclineNetworkDetailsPulse",
     "ElementCardDeclineNetworkDetailsVisa",
+    "ElementCardDeclineNetworkDetailsVisaFleet",
     "ElementCardDeclineNetworkIdentifiers",
     "ElementCardDeclineSchemeFee",
     "ElementCardDeclineVerification",
@@ -100,6 +103,7 @@ __all__ = [
     "ElementCardFinancialNetworkDetails",
     "ElementCardFinancialNetworkDetailsPulse",
     "ElementCardFinancialNetworkDetailsVisa",
+    "ElementCardFinancialNetworkDetailsVisaFleet",
     "ElementCardFinancialNetworkIdentifiers",
     "ElementCardFinancialSchemeFee",
     "ElementCardFinancialVerification",
@@ -107,6 +111,10 @@ __all__ = [
     "ElementCardFinancialVerificationCardholderAddress",
     "ElementCardFinancialVerificationCardholderName",
     "ElementCardFuelConfirmation",
+    "ElementCardFuelConfirmationNetworkDetails",
+    "ElementCardFuelConfirmationNetworkDetailsPulse",
+    "ElementCardFuelConfirmationNetworkDetailsVisa",
+    "ElementCardFuelConfirmationNetworkDetailsVisaFleet",
     "ElementCardFuelConfirmationNetworkIdentifiers",
     "ElementCardFuelConfirmationSchemeFee",
     "ElementCardIncrement",
@@ -170,6 +178,7 @@ __all__ = [
     "ElementCardValidationNetworkDetails",
     "ElementCardValidationNetworkDetailsPulse",
     "ElementCardValidationNetworkDetailsVisa",
+    "ElementCardValidationNetworkDetailsVisaFleet",
     "ElementCardValidationNetworkIdentifiers",
     "ElementCardValidationSchemeFee",
     "ElementCardValidationVerification",
@@ -894,6 +903,19 @@ class ElementCardAuthorizationNetworkDetailsPulse(BaseModel):
     pass
 
 
+class ElementCardAuthorizationNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class ElementCardAuthorizationNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -943,6 +965,13 @@ class ElementCardAuthorizationNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[ElementCardAuthorizationNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -1851,6 +1880,19 @@ class ElementCardBalanceInquiryNetworkDetailsPulse(BaseModel):
     pass
 
 
+class ElementCardBalanceInquiryNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class ElementCardBalanceInquiryNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -1900,6 +1942,13 @@ class ElementCardBalanceInquiryNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[ElementCardBalanceInquiryNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -2661,6 +2710,19 @@ class ElementCardDeclineNetworkDetailsPulse(BaseModel):
     pass
 
 
+class ElementCardDeclineNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class ElementCardDeclineNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -2710,6 +2772,13 @@ class ElementCardDeclineNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[ElementCardDeclineNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -3637,6 +3706,19 @@ class ElementCardFinancialNetworkDetailsPulse(BaseModel):
     pass
 
 
+class ElementCardFinancialNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class ElementCardFinancialNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -3686,6 +3768,13 @@ class ElementCardFinancialNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[ElementCardFinancialNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -4306,6 +4395,422 @@ class ElementCardFinancial(BaseModel):
         __pydantic_extra__: Dict[str, object]
 
 
+class ElementCardFuelConfirmationNetworkDetailsPulse(BaseModel):
+    """Fields specific to the `pulse` network."""
+
+    pass
+
+
+class ElementCardFuelConfirmationNetworkDetailsVisaFleet(BaseModel):
+    """
+    Fleet and fuel details reported by the merchant once fueling completed, such as the quantity and type of fuel dispensed.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    fuel_quantity: Optional[str] = None
+    """
+    The quantity of fuel purchased, given as a string containing a decimal number in
+    the indicated unit of measure.
+    """
+
+    fuel_type: Optional[
+        Literal[
+            "regular",
+            "mid_or_plus",
+            "premium_or_super",
+            "mid_or_plus_2",
+            "premium_or_super_2",
+            "regular_ethanol_5_blend_non_us",
+            "mid_or_plus_ethanol_5_blend_non_us",
+            "premium_or_super_ethanol_5_blend_non_us",
+            "ethanol_7_7_blend",
+            "mid_or_plus_2_ethanol_5_blend_non_us",
+            "green_gasoline_regular",
+            "green_gasoline_mid_or_plus",
+            "green_gasoline_premium_or_super",
+            "regular_diesel_2",
+            "premium_diesel_2",
+            "regular_diesel_1",
+            "compressed_natural_gas",
+            "liquid_propane_gas",
+            "liquid_natural_gas",
+            "e85",
+            "regular_reformulated",
+            "mid_or_plus_reformulated",
+            "premium_or_super_reformulated",
+            "mid_or_plus_2_reformulated",
+            "premium_or_super_2_reformulated",
+            "diesel_off_road_1_2_non_taxable",
+            "diesel_off_road_non_taxable",
+            "biodiesel_blend_off_road_non_taxable",
+            "racing_fuel",
+            "mid_or_plus_2_ethanol_10_blend",
+            "premium_or_super_2_ethanol_10_blend",
+            "mid_or_plus_ethanol_2_15_blend",
+            "premium_or_super_ethanol_2_15_blend",
+            "premium_or_super_2_ethanol_5_blend_non_us",
+            "regular_ethanol_10_blend",
+            "mid_or_plus_ethanol_10_blend",
+            "premium_or_super_ethanol_10_blend",
+            "b2_diesel_blend_2_biodiesel",
+            "b5_diesel_blend_5_biodiesel",
+            "b10_diesel_blend_10_biodiesel",
+            "b11_diesel_blend_11_biodiesel",
+            "b15_diesel_blend_15_biodiesel",
+            "b20_diesel_blend_20_biodiesel",
+            "b100_diesel_blend_100_biodiesel",
+            "b1_diesel_blend_1_biodiesel",
+            "additized_diesel_2",
+            "additized_diesel_3",
+            "b7_diesel_blend_7_biodiesel_non_us",
+            "b7_premium_diesel_blend_7_biodiesel_non_us",
+            "renewable_diesel_r95_or_greater",
+            "renewable_diesel_biodiesel_6_to_20",
+            "diesel_exhaust_fluid_pump",
+            "premium_diesel_1",
+            "regular_ethanol_15_blend",
+            "mid_or_plus_ethanol_15_blend",
+            "premium_or_super_ethanol_15_blend",
+            "premium_diesel_blend_less_than_20_biodiesel",
+            "premium_diesel_blend_20_or_more_biodiesel",
+            "b75_diesel_blend_75_biodiesel",
+            "b99_diesel_blend_99_biodiesel",
+            "reserved_for_preauthorization_use_only",
+            "undefined_fuel_reserved_for_proprietary_use",
+            "miscellaneous_fuel",
+            "jet_fuel",
+            "aviation_fuel_regular",
+            "aviation_fuel_premium",
+            "aviation_fuel_jp8",
+            "aviation_fuel_4",
+            "aviation_fuel_5",
+            "biojet_diesel",
+            "aviation_biofuel_gasoline",
+            "undefined_aviation_fuel_reserved_for_proprietary_use",
+            "miscellaneous_aviation_fuel",
+            "marine_fuel_1",
+            "marine_fuel_2",
+            "marine_fuel_3",
+            "marine_fuel_4",
+            "marine_fuel_5",
+            "marine_other",
+            "marine_diesel",
+            "miscellaneous_marine_fuel",
+            "kerosene_low_sulfur",
+            "white_gas",
+            "heating_oil",
+            "other_fuel_non_taxable",
+            "kerosene_ultra_low_sulfur",
+            "kerosene_low_sulfur_non_taxable",
+            "kerosene_ultra_low_sulfur_non_taxable",
+            "electric_vehicle_charging_level_1_110_volt",
+            "electric_vehicle_charging_level_2_240_volt",
+            "electric_vehicle_charging_level_3_480_volt",
+            "biodiesel_blend_2_off_road_non_taxable",
+            "biodiesel_blend_5_off_road_non_taxable",
+            "biodiesel_blend_10_off_road_non_taxable",
+            "biodiesel_blend_11_off_road_non_taxable",
+            "biodiesel_blend_15_off_road_non_taxable",
+            "biodiesel_blend_20_off_road_non_taxable",
+            "diesel_1_off_road_non_taxable",
+            "diesel_2_off_road_non_taxable",
+            "diesel_1_premium_off_road_non_taxable",
+            "diesel_2_premium_off_road_non_taxable",
+            "additive_dosage",
+            "ethanol_blends_e16_to_e84",
+            "low_octane_unleaded",
+            "blended_diesel_1_and_2",
+            "off_road_regular_non_taxable",
+            "off_road_mid_or_plus_non_taxable",
+            "off_road_premium_or_super_non_taxable",
+            "off_road_mid_or_plus_2_non_taxable",
+            "off_road_premium_or_super_2_non_taxable",
+            "recreational_fuel_90_octane",
+            "hydrogen_h35",
+            "hydrogen_h70",
+            "renewable_diesel_r95_or_greater_off_road_non_taxable",
+            "biodiesel_blend_1_off_road_non_taxable",
+            "biodiesel_blend_75_off_road_non_taxable",
+            "biodiesel_blend_99_off_road_non_taxable",
+            "biodiesel_blend_100_off_road_non_taxable",
+            "renewable_diesel_biodiesel_6_to_20_off_road_non_taxable",
+            "renewable_diesel_r25_hydrotreated_vegetable_oil_25_blend",
+            "electric_vehicle_charging_level_4_800_volt",
+            "electric_vehicle_charging_level_5_megawatt",
+            "hydrotreated_vegetable_oil_100",
+            "bio_compressed_natural_gas",
+            "miscellaneous_other_fuel",
+        ]
+    ] = None
+    """The type of fuel purchased.
+
+    - `regular` - Regular
+    - `mid_or_plus` - Mid or plus
+    - `premium_or_super` - Premium or super
+    - `mid_or_plus_2` - Mid or plus 2
+    - `premium_or_super_2` - Premium or super 2
+    - `regular_ethanol_5_blend_non_us` - Regular ethanol 5% blend outside the United
+      States
+    - `mid_or_plus_ethanol_5_blend_non_us` - Mid or plus ethanol 5% blend outside
+      the United States
+    - `premium_or_super_ethanol_5_blend_non_us` - Premium or super ethanol 5% blend
+      outside the United States
+    - `ethanol_7_7_blend` - Ethanol 7.7% blend
+    - `mid_or_plus_2_ethanol_5_blend_non_us` - Mid or plus 2 ethanol 5% blend
+      outside the United States
+    - `green_gasoline_regular` - Green gasoline regular
+    - `green_gasoline_mid_or_plus` - Green gasoline mid or plus
+    - `green_gasoline_premium_or_super` - Green gasoline premium or super
+    - `regular_diesel_2` - Regular diesel 2
+    - `premium_diesel_2` - Premium diesel 2
+    - `regular_diesel_1` - Regular diesel 1
+    - `compressed_natural_gas` - Compressed natural gas
+    - `liquid_propane_gas` - Liquid propane gas
+    - `liquid_natural_gas` - Liquid natural gas
+    - `e85` - E85
+    - `regular_reformulated` - Regular reformulated
+    - `mid_or_plus_reformulated` - Mid or plus reformulated
+    - `premium_or_super_reformulated` - Premium or super reformulated
+    - `mid_or_plus_2_reformulated` - Mid or plus 2 reformulated
+    - `premium_or_super_2_reformulated` - Premium or super 2 reformulated
+    - `diesel_off_road_1_2_non_taxable` - Diesel off-road 1/2 non-taxable
+    - `diesel_off_road_non_taxable` - Diesel off-road non-taxable
+    - `biodiesel_blend_off_road_non_taxable` - Biodiesel blend off-road non-taxable
+    - `racing_fuel` - Racing fuel
+    - `mid_or_plus_2_ethanol_10_blend` - Mid or plus 2 ethanol 10% blend
+    - `premium_or_super_2_ethanol_10_blend` - Premium or super 2 ethanol 10% blend
+    - `mid_or_plus_ethanol_2_15_blend` - Mid or plus ethanol 2–15% blend
+    - `premium_or_super_ethanol_2_15_blend` - Premium or super ethanol 2–15% blend
+    - `premium_or_super_2_ethanol_5_blend_non_us` - Premium or super 2 ethanol 5%
+      blend outside the United States
+    - `regular_ethanol_10_blend` - Regular ethanol 10% blend
+    - `mid_or_plus_ethanol_10_blend` - Mid or plus ethanol 10% blend
+    - `premium_or_super_ethanol_10_blend` - Premium or super ethanol 10% blend
+    - `b2_diesel_blend_2_biodiesel` - B2 diesel blend 2% biodiesel
+    - `b5_diesel_blend_5_biodiesel` - B5 diesel blend 5% biodiesel
+    - `b10_diesel_blend_10_biodiesel` - B10 diesel blend 10% biodiesel
+    - `b11_diesel_blend_11_biodiesel` - B11 diesel blend 11% biodiesel
+    - `b15_diesel_blend_15_biodiesel` - B15 diesel blend 15% biodiesel
+    - `b20_diesel_blend_20_biodiesel` - B20 diesel blend 20% biodiesel
+    - `b100_diesel_blend_100_biodiesel` - B100 diesel blend 100% biodiesel
+    - `b1_diesel_blend_1_biodiesel` - B1 diesel blend 1% biodiesel
+    - `additized_diesel_2` - Additized diesel 2
+    - `additized_diesel_3` - Additized diesel 3
+    - `b7_diesel_blend_7_biodiesel_non_us` - B7 diesel blend 7% biodiesel outside
+      the United States
+    - `b7_premium_diesel_blend_7_biodiesel_non_us` - B7 premium diesel blend 7%
+      biodiesel outside the United States
+    - `renewable_diesel_r95_or_greater` - Renewable diesel R95 or greater
+    - `renewable_diesel_biodiesel_6_to_20` - Renewable diesel biodiesel 6% to 20%
+    - `diesel_exhaust_fluid_pump` - Diesel exhaust fluid pump
+    - `premium_diesel_1` - Premium diesel 1
+    - `regular_ethanol_15_blend` - Regular ethanol 15% blend
+    - `mid_or_plus_ethanol_15_blend` - Mid or plus ethanol 15% blend
+    - `premium_or_super_ethanol_15_blend` - Premium or super ethanol 15% blend
+    - `premium_diesel_blend_less_than_20_biodiesel` - Premium diesel blend less than
+      20% biodiesel
+    - `premium_diesel_blend_20_or_more_biodiesel` - Premium diesel blend 20% or more
+      biodiesel
+    - `b75_diesel_blend_75_biodiesel` - B75 diesel blend 75% biodiesel
+    - `b99_diesel_blend_99_biodiesel` - B99 diesel blend 99% biodiesel
+    - `reserved_for_preauthorization_use_only` - Reserved for preauthorization use
+      only
+    - `undefined_fuel_reserved_for_proprietary_use` - Undefined fuel reserved for
+      proprietary use
+    - `miscellaneous_fuel` - Miscellaneous fuel
+    - `jet_fuel` - Jet fuel
+    - `aviation_fuel_regular` - Aviation fuel regular
+    - `aviation_fuel_premium` - Aviation fuel premium
+    - `aviation_fuel_jp8` - Aviation fuel JP8
+    - `aviation_fuel_4` - Aviation fuel 4
+    - `aviation_fuel_5` - Aviation fuel 5
+    - `biojet_diesel` - Biojet diesel
+    - `aviation_biofuel_gasoline` - Aviation biofuel gasoline
+    - `undefined_aviation_fuel_reserved_for_proprietary_use` - Undefined aviation
+      fuel reserved for proprietary use
+    - `miscellaneous_aviation_fuel` - Miscellaneous aviation fuel
+    - `marine_fuel_1` - Marine fuel 1
+    - `marine_fuel_2` - Marine fuel 2
+    - `marine_fuel_3` - Marine fuel 3
+    - `marine_fuel_4` - Marine fuel 4
+    - `marine_fuel_5` - Marine fuel 5
+    - `marine_other` - Marine other
+    - `marine_diesel` - Marine diesel
+    - `miscellaneous_marine_fuel` - Miscellaneous marine fuel
+    - `kerosene_low_sulfur` - Kerosene low sulfur
+    - `white_gas` - White gas
+    - `heating_oil` - Heating oil
+    - `other_fuel_non_taxable` - Other fuel non-taxable
+    - `kerosene_ultra_low_sulfur` - Kerosene ultra low sulfur
+    - `kerosene_low_sulfur_non_taxable` - Kerosene low sulfur non-taxable
+    - `kerosene_ultra_low_sulfur_non_taxable` - Kerosene ultra low sulfur
+      non-taxable
+    - `electric_vehicle_charging_level_1_110_volt` - Electric vehicle charging level
+      1 110 volt
+    - `electric_vehicle_charging_level_2_240_volt` - Electric vehicle charging level
+      2 240 volt
+    - `electric_vehicle_charging_level_3_480_volt` - Electric vehicle charging level
+      3 480 volt
+    - `biodiesel_blend_2_off_road_non_taxable` - Biodiesel blend 2% off-road
+      non-taxable
+    - `biodiesel_blend_5_off_road_non_taxable` - Biodiesel blend 5% off-road
+      non-taxable
+    - `biodiesel_blend_10_off_road_non_taxable` - Biodiesel blend 10% off-road
+      non-taxable
+    - `biodiesel_blend_11_off_road_non_taxable` - Biodiesel blend 11% off-road
+      non-taxable
+    - `biodiesel_blend_15_off_road_non_taxable` - Biodiesel blend 15% off-road
+      non-taxable
+    - `biodiesel_blend_20_off_road_non_taxable` - Biodiesel blend 20% off-road
+      non-taxable
+    - `diesel_1_off_road_non_taxable` - Diesel 1 off-road non-taxable
+    - `diesel_2_off_road_non_taxable` - Diesel 2 off-road non-taxable
+    - `diesel_1_premium_off_road_non_taxable` - Diesel 1 premium off-road
+      non-taxable
+    - `diesel_2_premium_off_road_non_taxable` - Diesel 2 premium off-road
+      non-taxable
+    - `additive_dosage` - Additive dosage
+    - `ethanol_blends_e16_to_e84` - Ethanol blends E16 to E84
+    - `low_octane_unleaded` - Low octane unleaded
+    - `blended_diesel_1_and_2` - Blended diesel 1 and 2
+    - `off_road_regular_non_taxable` - Off-road regular non-taxable
+    - `off_road_mid_or_plus_non_taxable` - Off-road mid or plus non-taxable
+    - `off_road_premium_or_super_non_taxable` - Off-road premium or super
+      non-taxable
+    - `off_road_mid_or_plus_2_non_taxable` - Off-road mid or plus 2 non-taxable
+    - `off_road_premium_or_super_2_non_taxable` - Off-road premium or super 2
+      non-taxable
+    - `recreational_fuel_90_octane` - Recreational fuel 90 octane
+    - `hydrogen_h35` - Hydrogen H35
+    - `hydrogen_h70` - Hydrogen H70
+    - `renewable_diesel_r95_or_greater_off_road_non_taxable` - Renewable diesel R95
+      or greater off-road non-taxable
+    - `biodiesel_blend_1_off_road_non_taxable` - Biodiesel blend 1% off-road
+      non-taxable
+    - `biodiesel_blend_75_off_road_non_taxable` - Biodiesel blend 75% off-road
+      non-taxable
+    - `biodiesel_blend_99_off_road_non_taxable` - Biodiesel blend 99% off-road
+      non-taxable
+    - `biodiesel_blend_100_off_road_non_taxable` - Biodiesel blend 100% off-road
+      non-taxable
+    - `renewable_diesel_biodiesel_6_to_20_off_road_non_taxable` - Renewable diesel
+      biodiesel 6% to 20% off-road non-taxable
+    - `renewable_diesel_r25_hydrotreated_vegetable_oil_25_blend` - Renewable diesel
+      R25 hydrotreated vegetable oil 25% blend
+    - `electric_vehicle_charging_level_4_800_volt` - Electric vehicle charging level
+      4 800 volt
+    - `electric_vehicle_charging_level_5_megawatt` - Electric vehicle charging level
+      5 megawatt
+    - `hydrotreated_vegetable_oil_100` - Hydrotreated vegetable oil 100
+    - `bio_compressed_natural_gas` - Bio compressed natural gas
+    - `miscellaneous_other_fuel` - Miscellaneous other fuel
+    """
+
+    fuel_unit_cost_amount: Optional[int] = None
+    """The cost per unit of fuel in minor units."""
+
+    fuel_unit_cost_currency: Optional[str] = None
+    """
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the fuel unit
+    cost.
+    """
+
+    fuel_unit_of_measure: Optional[
+        Literal["liter", "us_gallon", "imperial_gallon", "kilogram", "pound", "charging_minutes", "kilowatt_hour"]
+    ] = None
+    """The unit of measure for the fuel quantity.
+
+    - `liter` - Liter
+    - `us_gallon` - US gallon
+    - `imperial_gallon` - Imperial gallon
+    - `kilogram` - Kilogram
+    - `pound` - Pound
+    - `charging_minutes` - Charging minutes
+    - `kilowatt_hour` - Kilowatt hour
+    """
+
+    gross_fuel_price_amount: Optional[int] = None
+    """The gross fuel price in minor units."""
+
+    gross_fuel_price_currency: Optional[str] = None
+    """
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross fuel
+    price.
+    """
+
+    gross_non_fuel_price_amount: Optional[int] = None
+    """The gross non-fuel price in minor units."""
+
+    gross_non_fuel_price_currency: Optional[str] = None
+    """
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the gross
+    non-fuel price.
+    """
+
+    net_non_fuel_price_amount: Optional[int] = None
+    """The net non-fuel price in minor units."""
+
+    net_non_fuel_price_currency: Optional[str] = None
+    """
+    The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code for the net non-fuel
+    price.
+    """
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading reported by the merchant."""
+
+    purchase_type: Optional[
+        Literal[
+            "fuel_purchase", "non_fuel_purchase", "fuel_and_non_fuel_purchase", "fuel_purchase_with_multiple_fuel_types"
+        ]
+    ] = None
+    """The type of fleet purchase.
+
+    - `fuel_purchase` - Fuel purchase
+    - `non_fuel_purchase` - Non-fuel purchase
+    - `fuel_and_non_fuel_purchase` - Fuel and non-fuel purchase
+    - `fuel_purchase_with_multiple_fuel_types` - Fuel purchase with multiple fuel
+      types
+    """
+
+    service_type: Optional[Literal["full_service", "self_service", "high_speed_dispense"]] = None
+    """The type of service provided.
+
+    - `full_service` - Full service
+    - `self_service` - Self service
+    - `high_speed_dispense` - High speed dispense
+    """
+
+
+class ElementCardFuelConfirmationNetworkDetailsVisa(BaseModel):
+    """Fields specific to the `visa` network."""
+
+    fleet: Optional[ElementCardFuelConfirmationNetworkDetailsVisaFleet] = None
+    """
+    Fleet and fuel details reported by the merchant once fueling completed, such as
+    the quantity and type of fuel dispensed.
+    """
+
+
+class ElementCardFuelConfirmationNetworkDetails(BaseModel):
+    """Fields specific to the `network`."""
+
+    category: Literal["visa", "pulse"]
+    """The payment network used to process this card fuel confirmation.
+
+    - `visa` - Visa
+    - `pulse` - Pulse
+    """
+
+    pulse: Optional[ElementCardFuelConfirmationNetworkDetailsPulse] = None
+    """Fields specific to the `pulse` network."""
+
+    visa: Optional[ElementCardFuelConfirmationNetworkDetailsVisa] = None
+    """Fields specific to the `visa` network."""
+
+
 class ElementCardFuelConfirmationNetworkIdentifiers(BaseModel):
     """Network-specific identifiers for a specific request or transaction."""
 
@@ -4534,6 +5039,9 @@ class ElementCardFuelConfirmation(BaseModel):
     - `visa` - Visa
     - `pulse` - Pulse
     """
+
+    network_details: ElementCardFuelConfirmationNetworkDetails
+    """Fields specific to the `network`."""
 
     network_identifiers: ElementCardFuelConfirmationNetworkIdentifiers
     """Network-specific identifiers for a specific request or transaction."""
@@ -8541,6 +9049,19 @@ class ElementCardValidationNetworkDetailsPulse(BaseModel):
     pass
 
 
+class ElementCardValidationNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class ElementCardValidationNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -8590,6 +9111,13 @@ class ElementCardValidationNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[ElementCardValidationNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
