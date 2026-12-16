@@ -69,7 +69,7 @@ class CardAuthenticationsResource(SyncAPIResource):
         that allows further action or a terminal failed status.
 
         Args:
-          card_id: The identifier of the Card to be authorized.
+          card_id: The identifier of the Card to be authenticated.
 
           category: The category of the card authentication attempt.
 
@@ -283,7 +283,7 @@ class AsyncCardAuthenticationsResource(AsyncAPIResource):
         that allows further action or a terminal failed status.
 
         Args:
-          card_id: The identifier of the Card to be authorized.
+          card_id: The identifier of the Card to be authenticated.
 
           category: The category of the card authentication attempt.
 

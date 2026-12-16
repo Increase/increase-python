@@ -58,7 +58,7 @@ class DigitalWalletTokenRequestsResource(SyncAPIResource):
         Apple Pay.
 
         Args:
-          card_id: The identifier of the Card to be authorized.
+          card_id: The identifier of the Card to be added to a digital wallet.
 
           extra_headers: Send extra headers
 
@@ -123,7 +123,7 @@ class AsyncDigitalWalletTokenRequestsResource(AsyncAPIResource):
         Apple Pay.
 
         Args:
-          card_id: The identifier of the Card to be authorized.
+          card_id: The identifier of the Card to be added to a digital wallet.
 
           extra_headers: Send extra headers
 

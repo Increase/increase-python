@@ -86,6 +86,8 @@ _CategoryReservedKeywords = TypedDict(
                 "sepa_instant_transfer_acceptance",
                 "loan_purchase",
                 "loan_distribution",
+                "loan_draw",
+                "loan_payment",
                 "other",
             ]
         ],

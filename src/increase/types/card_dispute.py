@@ -80,6 +80,7 @@ __all__ = [
     "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedDelayedReturned",
     "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedDeliveredToWrongLocation",
     "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedMerchantCancellation",
+    "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNeverDelivered",
     "VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNoCancellation",
     "VisaUserSubmissionChargebackConsumerNonReceiptOfCash",
     "VisaUserSubmissionChargebackConsumerOriginalCreditTransactionNotAccepted",
@@ -410,7 +411,7 @@ class VisaNetworkEventMerchantPrearbitrationReceivedPriorUndisputedNonFraudTrans
 class VisaNetworkEventMerchantPrearbitrationReceived(BaseModel):
     """A Card Dispute Merchant Pre-Arbitration Received Visa Network Event object.
 
-    This field will be present in the JSON response if and only if `category` is equal to `merchant_prearbitration_received`. Contains the details specific to a merchant prearbitration received Visa Card Dispute Network Event, which represents that the merchant has issued a prearbitration request in the user's favor.
+    This field will be present in the JSON response if and only if `category` is equal to `merchant_prearbitration_received`. Contains the details specific to a merchant prearbitration received Visa Card Dispute Network Event, which represents that the merchant has issued a prearbitration request.
     """
 
     cardholder_no_longer_disputes: Optional[
@@ -477,7 +478,7 @@ class VisaNetworkEventMerchantPrearbitrationReceived(BaseModel):
         "non_fiat_currency_or_non_fungible_token_received",
         "prior_undisputed_non_fraud_transactions",
     ]
-    """The reason the merchant re-presented the dispute.
+    """The reason the merchant issued a pre-arbitration request.
 
     - `cardholder_no_longer_disputes` - Cardholder no longer disputes the
       transaction.
@@ -823,7 +824,7 @@ class VisaNetworkEventUserWithdrawalSubmitted(BaseModel):
 
 class VisaNetworkEvent(BaseModel):
     attachment_files: List[VisaNetworkEventAttachmentFile]
-    """The files attached to the Visa Card Dispute User Submission."""
+    """The files attached to the Visa Card Dispute Network Event."""
 
     category: Literal[
         "chargeback_accepted",
@@ -840,7 +841,7 @@ class VisaNetworkEvent(BaseModel):
         "user_prearbitration_timed_out",
         "user_withdrawal_submitted",
     ]
-    """The category of the user submission.
+    """The category of the Visa Card Dispute Network Event.
 
     We may add additional possible values for this enum over time; your application
     should be able to handle such additions gracefully.
@@ -935,8 +936,7 @@ class VisaNetworkEvent(BaseModel):
     This field will be present in the JSON response if and only if `category` is
     equal to `merchant_prearbitration_received`. Contains the details specific to a
     merchant prearbitration received Visa Card Dispute Network Event, which
-    represents that the merchant has issued a prearbitration request in the user's
-    favor.
+    represents that the merchant has issued a prearbitration request.
     """
 
     merchant_prearbitration_timed_out: Optional[VisaNetworkEventMerchantPrearbitrationTimedOut] = None
@@ -1731,6 +1731,12 @@ class VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedMerchantCancella
     """Canceled at."""
 
 
+class VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNeverDelivered(BaseModel):
+    """Never delivered. Present if and only if `delivery_issue` is `never_delivered`."""
+
+    pass
+
+
 class VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNoCancellation(BaseModel):
     """No cancellation.
 
@@ -1777,11 +1783,15 @@ class VisaUserSubmissionChargebackConsumerMerchandiseNotReceived(BaseModel):
     Present if and only if `delivery_issue` is `delivered_to_wrong_location`.
     """
 
-    delivery_issue: Literal["delayed", "delivered_to_wrong_location"]
+    delivery_issue: Literal["delayed", "delivered_to_wrong_location", "never_delivered"]
     """Delivery issue.
 
-    - `delayed` - Delayed.
-    - `delivered_to_wrong_location` - Delivered to wrong location.
+    - `delayed` - The merchandise was delivered, but after the last expected receipt
+      date.
+    - `delivered_to_wrong_location` - The merchandise was delivered to a location
+      other than the one agreed with the merchant.
+    - `never_delivered` - The merchandise was not delivered by the last expected
+      receipt date.
     """
 
     last_expected_receipt_at: date
@@ -1801,6 +1811,9 @@ class VisaUserSubmissionChargebackConsumerMerchandiseNotReceived(BaseModel):
     - `attempted` - Attempted.
     - `prohibited_by_local_law` - Prohibited by local law.
     """
+
+    never_delivered: Optional[VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNeverDelivered] = None
+    """Never delivered. Present if and only if `delivery_issue` is `never_delivered`."""
 
     no_cancellation: Optional[VisaUserSubmissionChargebackConsumerMerchandiseNotReceivedNoCancellation] = None
     """No cancellation.

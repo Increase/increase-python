@@ -9,7 +9,7 @@ __all__ = ["CardAuthenticationCreateParams"]
 
 class CardAuthenticationCreateParams(TypedDict, total=False):
     card_id: Required[str]
-    """The identifier of the Card to be authorized."""
+    """The identifier of the Card to be authenticated."""
 
     category: Literal["payment_authentication", "non_payment_authentication"]
     """The category of the card authentication attempt.

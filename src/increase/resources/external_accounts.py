@@ -66,7 +66,7 @@ class ExternalAccountsResource(SyncAPIResource):
         Args:
           account_number: The account number for the destination account.
 
-          description: The name you choose for the Account.
+          description: The description you choose to give the external account.
 
           routing_number: The American Bankers' Association (ABA) Routing Transit Number (RTN) for the
               destination account.
@@ -336,7 +336,7 @@ class AsyncExternalAccountsResource(AsyncAPIResource):
         Args:
           account_number: The account number for the destination account.
 
-          description: The name you choose for the Account.
+          description: The description you choose to give the external account.
 
           routing_number: The American Bankers' Association (ABA) Routing Transit Number (RTN) for the
               destination account.

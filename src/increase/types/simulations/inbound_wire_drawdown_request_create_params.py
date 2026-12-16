@@ -66,7 +66,10 @@ class InboundWireDrawdownRequestCreateParams(TypedDict, total=False):
     """
 
     debtor_address_line3: str
-    """A free-form address field set by the sender."""
+    """
+    A free-form address field set by the sender representing the third line of the
+    debtor's address.
+    """
 
     debtor_name: str
     """A free-form name field set by the sender representing the debtor's name."""

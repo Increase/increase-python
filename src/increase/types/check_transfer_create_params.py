@@ -123,12 +123,12 @@ class PhysicalCheckMailingAddress(TypedDict, total=False):
 
 class PhysicalCheckPayee(TypedDict, total=False):
     contents: Required[str]
-    """The contents of the line."""
+    """The contents of the line. The content will not wrap."""
 
 
 class PhysicalCheckPayer(TypedDict, total=False):
     contents: Required[str]
-    """The contents of the line."""
+    """The contents of the line. The content will not wrap."""
 
 
 class PhysicalCheckReturnAddress(TypedDict, total=False):
@@ -195,18 +195,17 @@ class PhysicalCheck(TypedDict, total=False, extra_items=object):  # type: ignore
     """The descriptor that will be printed on the memo field on the check."""
 
     payee: Required[Iterable[PhysicalCheckPayee]]
-    """The payee of the check.
+    """Identifies who the check is payable to.
 
-    This will be printed in the Pay to the Order Of portion of the check. This
-    should be an array of up to 4 elements, each of which represents a line of the
-    payee.
+    Each element represents a line. The lines are printed in the Pay to the Order Of
+    section of the check. Up to 4 lines can be provided.
     """
 
     payer: Required[Iterable[PhysicalCheckPayer]]
-    """The payer of the check.
+    """Identifies who is paying the check.
 
-    This will be printed on the top-left portion of the check. This should be an
-    array of up to 4 elements, each of which represents a line of the payer.
+    Each element represents a line. The lines are printed in the top-left corner of
+    the check. Up to 4 lines can be provided.
     """
 
     attachment_file_id: str
@@ -276,6 +275,6 @@ class ThirdParty(TypedDict, total=False, extra_items=object):  # type: ignore[ca
     """The pay-to name you will print on the check.
 
     If provided, this is used for [Positive Pay](/documentation/positive-pay). If
-    this is omitted, Increase will be unable to validate the payer name when the
+    this is omitted, Increase will be unable to validate the payee name when the
     check is deposited.
     """

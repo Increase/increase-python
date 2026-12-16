@@ -412,7 +412,7 @@ class CheckDeposit(BaseModel):
     created_at: datetime
     """
     The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
-    the transfer was created.
+    the Check Deposit was created.
     """
 
     deposit_acceptance: Optional[DepositAcceptance] = None

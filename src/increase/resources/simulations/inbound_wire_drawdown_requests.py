@@ -107,7 +107,8 @@ class InboundWireDrawdownRequestsResource(SyncAPIResource):
           debtor_address_line2: A free-form address field set by the sender representing the second line of the
               debtor's address.
 
-          debtor_address_line3: A free-form address field set by the sender.
+          debtor_address_line3: A free-form address field set by the sender representing the third line of the
+              debtor's address.
 
           debtor_name: A free-form name field set by the sender representing the debtor's name.
 
@@ -256,7 +257,8 @@ class AsyncInboundWireDrawdownRequestsResource(AsyncAPIResource):
           debtor_address_line2: A free-form address field set by the sender representing the second line of the
               debtor's address.
 
-          debtor_address_line3: A free-form address field set by the sender.
+          debtor_address_line3: A free-form address field set by the sender representing the third line of the
+              debtor's address.
 
           debtor_name: A free-form name field set by the sender representing the debtor's name.
 

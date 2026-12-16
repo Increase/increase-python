@@ -30,4 +30,4 @@ class ProgramCreateParams(TypedDict, total=False):
     """
 
     reserve_account_id: str
-    """The identifier of the Account the Program should be added to."""
+    """The identifier of the Account to use as the Program's reserve account."""

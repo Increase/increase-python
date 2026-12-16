@@ -36,6 +36,7 @@ __all__ = [
     "CardAuthorizationNetworkDetails",
     "CardAuthorizationNetworkDetailsPulse",
     "CardAuthorizationNetworkDetailsVisa",
+    "CardAuthorizationNetworkDetailsVisaFleet",
     "CardAuthorizationNetworkIdentifiers",
     "CardAuthorizationRequestDetails",
     "CardAuthorizationRequestDetailsIncrementalAuthorization",
@@ -60,6 +61,7 @@ __all__ = [
     "CardBalanceInquiryNetworkDetails",
     "CardBalanceInquiryNetworkDetailsPulse",
     "CardBalanceInquiryNetworkDetailsVisa",
+    "CardBalanceInquiryNetworkDetailsVisaFleet",
     "CardBalanceInquiryNetworkIdentifiers",
     "CardBalanceInquiryVerification",
     "CardBalanceInquiryVerificationCardVerificationCode",
@@ -435,13 +437,13 @@ class CardAuthentication(BaseModel):
 
 
 class CardAuthenticationChallenge(BaseModel):
-    """Fields related to a 3DS authentication attempt."""
+    """Fields related to a 3DS authentication challenge."""
 
     account_id: str
     """The identifier of the Account the card belongs to."""
 
     card_id: str
-    """The identifier of the Card that is being tokenized."""
+    """The identifier of the Card that is being authenticated."""
 
     card_payment_id: str
     """
@@ -744,6 +746,19 @@ class CardAuthorizationNetworkDetailsPulse(BaseModel):
     pass
 
 
+class CardAuthorizationNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class CardAuthorizationNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -793,6 +808,13 @@ class CardAuthorizationNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[CardAuthorizationNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -1527,6 +1549,19 @@ class CardBalanceInquiryNetworkDetailsPulse(BaseModel):
     pass
 
 
+class CardBalanceInquiryNetworkDetailsVisaFleet(BaseModel):
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are reported on the Card Fuel Confirmation and Card Settlement.
+    """
+
+    driver_or_vehicle_identifier: Optional[str] = None
+    """The driver or vehicle identifier entered at the terminal."""
+
+    odometer_reading: Optional[int] = None
+    """The odometer reading entered at the terminal."""
+
+
 class CardBalanceInquiryNetworkDetailsVisa(BaseModel):
     """Fields specific to the `visa` network."""
 
@@ -1576,6 +1611,13 @@ class CardBalanceInquiryNetworkDetailsVisa(BaseModel):
       using 3-D Secure.
     - `non_secure_transaction` - Non-secure transaction: Use to identify an
       electronic commerce transaction that has no data protection.
+    """
+
+    fleet: Optional[CardBalanceInquiryNetworkDetailsVisaFleet] = None
+    """Fleet details reported by the merchant with the authorization request.
+
+    The quantity and type of fuel are not known until fueling completes and are
+    reported on the Card Fuel Confirmation and Card Settlement.
     """
 
     point_of_service_entry_mode: Optional[
@@ -1825,7 +1867,7 @@ class CardBalanceInquiry(BaseModel):
     """Fields related to a card balance inquiry."""
 
     account_id: str
-    """The identifier of the Account the authorization will debit."""
+    """The identifier of the Account the card belongs to."""
 
     additional_amounts: CardBalanceInquiryAdditionalAmounts
     """
@@ -1841,10 +1883,10 @@ class CardBalanceInquiry(BaseModel):
     """
 
     card_id: str
-    """The identifier of the Card that is being authorized."""
+    """The identifier of the Card whose balance is being inquired."""
 
     decision: Optional[Literal["approve", "decline"]] = None
-    """Whether or not the authorization was approved.
+    """Whether or not the balance inquiry was approved.
 
     - `approve` - Approve the authorization.
     - `decline` - Decline the authorization.
@@ -1914,9 +1956,9 @@ class CardBalanceInquiry(BaseModel):
     """
 
     upcoming_card_payment_id: str
-    """The identifier of the Card Payment this authorization will belong to.
+    """The identifier of the Card Payment this balance inquiry will belong to.
 
-    Available in the API once the card authorization has completed.
+    Available in the API once the balance inquiry has completed.
     """
 
     verification: CardBalanceInquiryVerification
@@ -2217,7 +2259,7 @@ class RealTimeDecision(BaseModel):
     """Fields related to a 3DS authentication attempt."""
 
     card_authentication_challenge: Optional[CardAuthenticationChallenge] = None
-    """Fields related to a 3DS authentication attempt."""
+    """Fields related to a 3DS authentication challenge."""
 
     card_authorization: Optional[CardAuthorization] = None
     """Fields related to a card authorization."""
