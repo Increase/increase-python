@@ -6020,6 +6020,8 @@ class Source(BaseModel):
         "sepa_instant_transfer_acceptance",
         "loan_purchase",
         "loan_distribution",
+        "loan_draw",
+        "loan_payment",
         "other",
     ]
     """The type of the resource.
@@ -6121,6 +6123,10 @@ class Source(BaseModel):
       `loan_purchase` object.
     - `loan_distribution` - Loan Distribution: details will be under the
       `loan_distribution` object.
+    - `loan_draw` - Loan Draw Account Settlement: details will be under the
+      `loan_draw` object.
+    - `loan_payment` - Loan Payment Account Settlement: details will be under the
+      `loan_payment` object.
     - `other` - The Transaction was made for an undocumented or deprecated reason.
     """
 
@@ -6438,6 +6444,22 @@ class Source(BaseModel):
     This field will be present in the JSON response if and only if `category` is
     equal to `loan_distribution`. A Loan Distribution returns collected funds on
     purchased receivables to the owner of those receivables.
+    """
+
+    loan_draw: Optional[Dict[str, object]] = None
+    """A Loan Draw Account Settlement object.
+
+    This field will be present in the JSON response if and only if `category` is
+    equal to `loan_draw`. A Loan Draw Account Settlement is created when a Loan Draw
+    deposits funds into an Account.
+    """
+
+    loan_payment: Optional[Dict[str, object]] = None
+    """A Loan Payment Account Settlement object.
+
+    This field will be present in the JSON response if and only if `category` is
+    equal to `loan_payment`. A Loan Payment Account Settlement is created when a
+    Loan Payment moves funds out of an Account.
     """
 
     loan_purchase: Optional[SourceLoanPurchase] = None

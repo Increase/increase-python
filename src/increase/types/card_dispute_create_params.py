@@ -46,6 +46,7 @@ __all__ = [
     "VisaConsumerMerchandiseNotReceivedDelayedReturned",
     "VisaConsumerMerchandiseNotReceivedDeliveredToWrongLocation",
     "VisaConsumerMerchandiseNotReceivedMerchantCancellation",
+    "VisaConsumerMerchandiseNotReceivedNeverDelivered",
     "VisaConsumerMerchandiseNotReceivedNoCancellation",
     "VisaConsumerNonReceiptOfCash",
     "VisaConsumerOriginalCreditTransactionNotAccepted",
@@ -845,6 +846,12 @@ class VisaConsumerMerchandiseNotReceivedMerchantCancellation(TypedDict, total=Fa
     """Canceled at."""
 
 
+class VisaConsumerMerchandiseNotReceivedNeverDelivered(TypedDict, total=False):
+    """Never delivered. Required if and only if `delivery_issue` is `never_delivered`."""
+
+    pass
+
+
 class VisaConsumerMerchandiseNotReceivedNoCancellation(TypedDict, total=False):
     """No cancellation.
 
@@ -871,11 +878,15 @@ class VisaConsumerMerchandiseNotReceived(TypedDict, total=False):
     - `no_cancellation` - No cancellation.
     """
 
-    delivery_issue: Required[Literal["delayed", "delivered_to_wrong_location"]]
+    delivery_issue: Required[Literal["delayed", "delivered_to_wrong_location", "never_delivered"]]
     """Delivery issue.
 
-    - `delayed` - Delayed.
-    - `delivered_to_wrong_location` - Delivered to wrong location.
+    - `delayed` - The merchandise was delivered, but after the last expected receipt
+      date.
+    - `delivered_to_wrong_location` - The merchandise was delivered to a location
+      other than the one agreed with the merchant.
+    - `never_delivered` - The merchandise was not delivered by the last expected
+      receipt date.
     """
 
     last_expected_receipt_at: Required[Annotated[Union[str, date], PropertyInfo(format="iso8601")]]
@@ -914,6 +925,9 @@ class VisaConsumerMerchandiseNotReceived(TypedDict, total=False):
 
     Required if and only if `cancellation_outcome` is `merchant_cancellation`.
     """
+
+    never_delivered: VisaConsumerMerchandiseNotReceivedNeverDelivered
+    """Never delivered. Required if and only if `delivery_issue` is `never_delivered`."""
 
     no_cancellation: VisaConsumerMerchandiseNotReceivedNoCancellation
     """No cancellation.
