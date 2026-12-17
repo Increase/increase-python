@@ -2,21 +2,11 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import TypedDict
 
-__all__ = ["AccountUpdateParams", "Loan"]
+__all__ = ["AccountUpdateParams"]
 
 
 class AccountUpdateParams(TypedDict, total=False):
-    loan: Loan
-    """The loan details for the account."""
-
     name: str
     """The new name of the Account."""
-
-
-class Loan(TypedDict, total=False):
-    """The loan details for the account."""
-
-    credit_limit: Required[int]
-    """The maximum amount of money that can be drawn from the Account."""

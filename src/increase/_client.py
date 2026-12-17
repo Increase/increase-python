@@ -69,6 +69,7 @@ if TYPE_CHECKING:
         card_push_transfers,
         event_subscriptions,
         real_time_decisions,
+        security_audit_logs,
         ach_prenotifications,
         pending_transactions,
         declined_transactions,
@@ -128,6 +129,7 @@ if TYPE_CHECKING:
     from .resources.card_push_transfers import CardPushTransfersResource, AsyncCardPushTransfersResource
     from .resources.event_subscriptions import EventSubscriptionsResource, AsyncEventSubscriptionsResource
     from .resources.real_time_decisions import RealTimeDecisionsResource, AsyncRealTimeDecisionsResource
+    from .resources.security_audit_logs import SecurityAuditLogsResource, AsyncSecurityAuditLogsResource
     from .resources.ach_prenotifications import ACHPrenotificationsResource, AsyncACHPrenotificationsResource
     from .resources.pending_transactions import PendingTransactionsResource, AsyncPendingTransactionsResource
     from .resources.declined_transactions import DeclinedTransactionsResource, AsyncDeclinedTransactionsResource
@@ -602,6 +604,12 @@ class Increase(SyncAPIClient):
         from .resources.real_time_decisions import RealTimeDecisionsResource
 
         return RealTimeDecisionsResource(self)
+
+    @cached_property
+    def security_audit_logs(self) -> SecurityAuditLogsResource:
+        from .resources.security_audit_logs import SecurityAuditLogsResource
+
+        return SecurityAuditLogsResource(self)
 
     @cached_property
     def intrafi_account_enrollments(self) -> IntrafiAccountEnrollmentsResource:
@@ -1222,6 +1230,12 @@ class AsyncIncrease(AsyncAPIClient):
         return AsyncRealTimeDecisionsResource(self)
 
     @cached_property
+    def security_audit_logs(self) -> AsyncSecurityAuditLogsResource:
+        from .resources.security_audit_logs import AsyncSecurityAuditLogsResource
+
+        return AsyncSecurityAuditLogsResource(self)
+
+    @cached_property
     def intrafi_account_enrollments(self) -> AsyncIntrafiAccountEnrollmentsResource:
         from .resources.intrafi_account_enrollments import AsyncIntrafiAccountEnrollmentsResource
 
@@ -1772,6 +1786,12 @@ class IncreaseWithRawResponse:
         return RealTimeDecisionsResourceWithRawResponse(self._client.real_time_decisions)
 
     @cached_property
+    def security_audit_logs(self) -> security_audit_logs.SecurityAuditLogsResourceWithRawResponse:
+        from .resources.security_audit_logs import SecurityAuditLogsResourceWithRawResponse
+
+        return SecurityAuditLogsResourceWithRawResponse(self._client.security_audit_logs)
+
+    @cached_property
     def intrafi_account_enrollments(
         self,
     ) -> intrafi_account_enrollments.IntrafiAccountEnrollmentsResourceWithRawResponse:
@@ -2163,6 +2183,12 @@ class AsyncIncreaseWithRawResponse:
         return AsyncRealTimeDecisionsResourceWithRawResponse(self._client.real_time_decisions)
 
     @cached_property
+    def security_audit_logs(self) -> security_audit_logs.AsyncSecurityAuditLogsResourceWithRawResponse:
+        from .resources.security_audit_logs import AsyncSecurityAuditLogsResourceWithRawResponse
+
+        return AsyncSecurityAuditLogsResourceWithRawResponse(self._client.security_audit_logs)
+
+    @cached_property
     def intrafi_account_enrollments(
         self,
     ) -> intrafi_account_enrollments.AsyncIntrafiAccountEnrollmentsResourceWithRawResponse:
@@ -2552,6 +2578,12 @@ class IncreaseWithStreamedResponse:
         from .resources.real_time_decisions import RealTimeDecisionsResourceWithStreamingResponse
 
         return RealTimeDecisionsResourceWithStreamingResponse(self._client.real_time_decisions)
+
+    @cached_property
+    def security_audit_logs(self) -> security_audit_logs.SecurityAuditLogsResourceWithStreamingResponse:
+        from .resources.security_audit_logs import SecurityAuditLogsResourceWithStreamingResponse
+
+        return SecurityAuditLogsResourceWithStreamingResponse(self._client.security_audit_logs)
 
     @cached_property
     def intrafi_account_enrollments(
@@ -2951,6 +2983,12 @@ class AsyncIncreaseWithStreamedResponse:
         from .resources.real_time_decisions import AsyncRealTimeDecisionsResourceWithStreamingResponse
 
         return AsyncRealTimeDecisionsResourceWithStreamingResponse(self._client.real_time_decisions)
+
+    @cached_property
+    def security_audit_logs(self) -> security_audit_logs.AsyncSecurityAuditLogsResourceWithStreamingResponse:
+        from .resources.security_audit_logs import AsyncSecurityAuditLogsResourceWithStreamingResponse
+
+        return AsyncSecurityAuditLogsResourceWithStreamingResponse(self._client.security_audit_logs)
 
     @cached_property
     def intrafi_account_enrollments(

@@ -745,6 +745,19 @@ Methods:
 - <code title="get /real_time_decisions/{real_time_decision_id}">client.real_time_decisions.<a href="./src/increase/resources/real_time_decisions.py">retrieve</a>(real_time_decision_id) -> <a href="./src/increase/types/real_time_decision.py">RealTimeDecision</a></code>
 - <code title="post /real_time_decisions/{real_time_decision_id}/action">client.real_time_decisions.<a href="./src/increase/resources/real_time_decisions.py">action</a>(real_time_decision_id, \*\*<a href="src/increase/types/real_time_decision_action_params.py">params</a>) -> <a href="./src/increase/types/real_time_decision.py">RealTimeDecision</a></code>
 
+# SecurityAuditLogs
+
+Types:
+
+```python
+from increase.types import SecurityAuditLog
+```
+
+Methods:
+
+- <code title="get /security_audit_logs/{security_audit_log_id}">client.security_audit_logs.<a href="./src/increase/resources/security_audit_logs.py">retrieve</a>(security_audit_log_id) -> <a href="./src/increase/types/security_audit_log.py">SecurityAuditLog</a></code>
+- <code title="get /security_audit_logs">client.security_audit_logs.<a href="./src/increase/resources/security_audit_logs.py">list</a>(\*\*<a href="src/increase/types/security_audit_log_list_params.py">params</a>) -> <a href="./src/increase/types/security_audit_log.py">SyncPage[SecurityAuditLog]</a></code>
+
 # IntrafiAccountEnrollments
 
 Types:

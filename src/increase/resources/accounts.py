@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Union
+from typing import Dict, Union
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -54,7 +54,7 @@ class AccountsResource(SyncAPIResource):
         entity_id: str | Omit = omit,
         funding: Literal["loan", "deposits"] | Omit = omit,
         informational_entity_id: str | Omit = omit,
-        loan: account_create_params.Loan | Omit = omit,
+        loan: Dict[str, object] | Omit = omit,
         program_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -81,7 +81,7 @@ class AccountsResource(SyncAPIResource):
           informational_entity_id: The identifier of an Entity that, while not owning the Account, is associated
               with its activity. This is generally the beneficiary of the funds.
 
-          loan: The loan details for the account.
+          loan: The Loan that will fund the Account. Required if `funding` is `loan`.
 
           program_id: The identifier for the Program that this Account falls under. Required if your
               Group operates more than one Program. List your [Programs](#programs) to find
@@ -159,7 +159,6 @@ class AccountsResource(SyncAPIResource):
         self,
         account_id: str,
         *,
-        loan: account_update_params.Loan | Omit = omit,
         name: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -174,8 +173,6 @@ class AccountsResource(SyncAPIResource):
 
         Args:
           account_id: The identifier of the Account to update.
-
-          loan: The loan details for the account.
 
           name: The new name of the Account.
 
@@ -193,13 +190,7 @@ class AccountsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._patch(
             path_template("/accounts/{account_id}", account_id=account_id),
-            body=maybe_transform(
-                {
-                    "loan": loan,
-                    "name": name,
-                },
-                account_update_params.AccountUpdateParams,
-            ),
+            body=maybe_transform({"name": name}, account_update_params.AccountUpdateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -397,7 +388,7 @@ class AsyncAccountsResource(AsyncAPIResource):
         entity_id: str | Omit = omit,
         funding: Literal["loan", "deposits"] | Omit = omit,
         informational_entity_id: str | Omit = omit,
-        loan: account_create_params.Loan | Omit = omit,
+        loan: Dict[str, object] | Omit = omit,
         program_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -424,7 +415,7 @@ class AsyncAccountsResource(AsyncAPIResource):
           informational_entity_id: The identifier of an Entity that, while not owning the Account, is associated
               with its activity. This is generally the beneficiary of the funds.
 
-          loan: The loan details for the account.
+          loan: The Loan that will fund the Account. Required if `funding` is `loan`.
 
           program_id: The identifier for the Program that this Account falls under. Required if your
               Group operates more than one Program. List your [Programs](#programs) to find
@@ -502,7 +493,6 @@ class AsyncAccountsResource(AsyncAPIResource):
         self,
         account_id: str,
         *,
-        loan: account_update_params.Loan | Omit = omit,
         name: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -517,8 +507,6 @@ class AsyncAccountsResource(AsyncAPIResource):
 
         Args:
           account_id: The identifier of the Account to update.
-
-          loan: The loan details for the account.
 
           name: The new name of the Account.
 
@@ -536,13 +524,7 @@ class AsyncAccountsResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return await self._patch(
             path_template("/accounts/{account_id}", account_id=account_id),
-            body=await async_maybe_transform(
-                {
-                    "loan": loan,
-                    "name": name,
-                },
-                account_update_params.AccountUpdateParams,
-            ),
+            body=await async_maybe_transform({"name": name}, account_update_params.AccountUpdateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,

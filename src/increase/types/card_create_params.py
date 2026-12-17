@@ -24,6 +24,13 @@ __all__ = [
     "AuthorizationControlsUsageSingleUse",
     "AuthorizationControlsUsageSingleUseSettlementAmount",
     "BillingAddress",
+    "CardProgram",
+    "CardProgramCommercialChoiceOmni",
+    "CardProgramFleet",
+    "CardProgramFleetPrompt",
+    "CardProgramFleetPurchaseRestrictions",
+    "CardProgramFleetPurchaseRestrictionsAllowedCategory",
+    "CardProgramFleetPurchaseRestrictionsAllowedGasolineGrade",
     "CardholderName",
     "DigitalWallet",
     "ReplacementFor",
@@ -44,6 +51,9 @@ class CardCreateParams(TypedDict, total=False):
     [validate the address provided by the acquirer](/documentation/address-verification-system-codes-and-overrides).
     If not provided, the address associated with the account's entity will be used.
     """
+
+    card_program: CardProgram
+    """Details about the specific type of card program being created."""
 
     cardholder_name: CardholderName
     """The name of the cardholder.
@@ -298,6 +308,206 @@ class BillingAddress(TypedDict, total=False):
 
     line2: str
     """The second line of the billing address."""
+
+
+class CardProgramCommercialChoiceOmni(TypedDict, total=False):
+    """Details for a Commercial Choice Omni card.
+
+    Required if `program_type` is equal to `commercial_choice_omni`.
+    """
+
+    rate: str
+    """The interchange rate for the card as a string containing a decimal number.
+
+    For example, 2.5% would be represented as "0.025". The rate must be one of the
+    rates set up for your program, and is required if your program has more than
+    one.
+    """
+
+
+class CardProgramFleetPrompt(TypedDict, total=False):
+    category: Required[
+        Literal[
+            "generic_identifier",
+            "vehicle_identifier",
+            "driver_identifier",
+            "odometer_reading",
+            "trailer_number",
+            "employee_number",
+            "work_order_or_purchase_order_number",
+        ]
+    ]
+    """The data to prompt for.
+
+    Each category can only be prompted for once, and only one of
+    `generic_identifier`, `vehicle_identifier`, and `driver_identifier` can be
+    prompted for.
+
+    - `generic_identifier` - A generic identifier. The terminal prompts for "User
+      ID".
+    - `vehicle_identifier` - The identifier of the vehicle.
+    - `driver_identifier` - The identifier of the driver.
+    - `odometer_reading` - The odometer reading of the vehicle.
+    - `trailer_number` - The trailer number.
+    - `employee_number` - The employee number.
+    - `work_order_or_purchase_order_number` - The work order or purchase order
+      number. Do not use this for cards that are also stored on file with merchants.
+    """
+
+
+class CardProgramFleetPurchaseRestrictionsAllowedCategory(TypedDict, total=False):
+    category: Required[
+        Literal[
+            "gasoline",
+            "diesel",
+            "off_road_fuel",
+            "electric_vehicle_charging",
+            "natural_gas",
+            "kerosene",
+            "aviation_fuel",
+            "marine_fuel",
+            "packaged_fuel",
+            "vehicle_products_and_services",
+            "aviation_products_and_services",
+            "marine_products_and_services",
+            "merchandise",
+            "store_services",
+            "tobacco",
+            "alcohol",
+            "food",
+            "lottery",
+            "money_orders",
+            "health_and_beauty",
+            "general_publications",
+            "prepaid_and_bill_pay",
+            "cannabinoids",
+        ]
+    ]
+    """The category that is allowed.
+
+    - `gasoline` - Dispensed gasoline, including ethanol blends.
+    - `diesel` - Dispensed diesel, including biodiesel, diesel exhaust fluid, and
+      heating oil.
+    - `off_road_fuel` - Dispensed off-road fuels, such as non-taxable gasoline and
+      diesel and reefer fuel.
+    - `electric_vehicle_charging` - Electric vehicle charging.
+    - `natural_gas` - Dispensed compressed or liquefied natural gas, including
+      hydrogen blends.
+    - `kerosene` - Dispensed kerosene.
+    - `aviation_fuel` - Aviation fuels.
+    - `marine_fuel` - Marine fuels.
+    - `packaged_fuel` - Packaged fuels sold in bulk, including containers of diesel
+      exhaust fluid.
+    - `vehicle_products_and_services` - Vehicle products and services, such as motor
+      oil, car washes, and repairs.
+    - `aviation_products_and_services` - Aviation products and services.
+    - `marine_products_and_services` - Marine products and services.
+    - `merchandise` - General merchandise.
+    - `store_services` - Store services.
+    - `tobacco` - Tobacco products.
+    - `alcohol` - Alcohol.
+    - `food` - Food and non-alcoholic beverages.
+    - `lottery` - Lottery tickets.
+    - `money_orders` - Money orders.
+    - `health_and_beauty` - Health and beauty care products.
+    - `general_publications` - General publications, such as newspapers and
+      magazines.
+    - `prepaid_and_bill_pay` - Prepaid cards and bill payments.
+    - `cannabinoids` - Cannabinoid products.
+    """
+
+
+class CardProgramFleetPurchaseRestrictionsAllowedGasolineGrade(TypedDict, total=False):
+    grade: Required[Literal["regular", "mid_or_plus", "premium_or_super"]]
+    """The grade of gasoline that is allowed.
+
+    - `regular` - Regular gasoline, including blends.
+    - `mid_or_plus` - Mid-grade or plus gasoline, including blends.
+    - `premium_or_super` - Premium or super gasoline, including blends.
+    """
+
+
+class CardProgramFleetPurchaseRestrictions(TypedDict, total=False):
+    """Restricts what the card can be used to purchase at fuel merchants.
+
+    The restrictions are enforced by terminals that support Visa Fleet chip cards. If not provided, the card is not restricted.
+    """
+
+    allowed_categories: Required[Iterable[CardProgramFleetPurchaseRestrictionsAllowedCategory]]
+    """The categories of products and services the card can be used to purchase.
+
+    Purchases in every other category are restricted.
+    """
+
+    allowed_gasoline_grades: Iterable[CardProgramFleetPurchaseRestrictionsAllowedGasolineGrade]
+    """The grades of gasoline the card can be used to purchase.
+
+    Requires `gasoline` to be an allowed category. If not provided, every grade is
+    allowed.
+    """
+
+
+class CardProgramFleet(TypedDict, total=False):
+    """Details for a fleet card. Required if `program_type` is equal to `fleet`."""
+
+    prompts: Iterable[CardProgramFleetPrompt]
+    """The data the terminal prompts the cardholder for when the card is used, in
+    order.
+
+    The cardholder enters each value as digits and can skip a prompt. If not
+    provided, the cardholder is not prompted.
+    """
+
+    purchase_restrictions: CardProgramFleetPurchaseRestrictions
+    """Restricts what the card can be used to purchase at fuel merchants.
+
+    The restrictions are enforced by terminals that support Visa Fleet chip cards.
+    If not provided, the card is not restricted.
+    """
+
+
+class CardProgram(TypedDict, total=False):
+    """Details about the specific type of card program being created."""
+
+    program_type: Required[
+        Literal[
+            "corporate_credit",
+            "corporate_prepaid",
+            "business_credit",
+            "business_debit",
+            "consumer_credit",
+            "consumer_debit",
+            "workplace_benefits_prepaid",
+            "fleet",
+            "commercial_choice_omni",
+            "employee_benefits_prepaid",
+        ]
+    ]
+    """The type of card to create.
+
+    - `corporate_credit` - A corporate credit card.
+    - `corporate_prepaid` - A corporate prepaid card.
+    - `business_credit` - A business credit card.
+    - `business_debit` - A business debit card.
+    - `consumer_credit` - A consumer credit card.
+    - `consumer_debit` - A consumer debit card.
+    - `workplace_benefits_prepaid` - A prepaid card for workplace benefits
+      (FSA/HRA).
+    - `fleet` - A fleet card for managing fuel and vehicle expenses.
+    - `commercial_choice_omni` - A virtual-only commercial card product for custom
+      interchange agreements.
+    - `employee_benefits_prepaid` - A prepaid card for employee benefits, such as a
+      health savings account (HSA).
+    """
+
+    commercial_choice_omni: CardProgramCommercialChoiceOmni
+    """Details for a Commercial Choice Omni card.
+
+    Required if `program_type` is equal to `commercial_choice_omni`.
+    """
+
+    fleet: CardProgramFleet
+    """Details for a fleet card. Required if `program_type` is equal to `fleet`."""
 
 
 class CardholderName(TypedDict, total=False):
