@@ -2,13 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Union
-from datetime import date
-from typing_extensions import Literal, Required, Annotated, TypedDict
+from typing import Dict
+from typing_extensions import Literal, Required, TypedDict
 
-from .._utils import PropertyInfo
-
-__all__ = ["AccountCreateParams", "Loan"]
+__all__ = ["AccountCreateParams"]
 
 
 class AccountCreateParams(TypedDict, total=False):
@@ -32,38 +29,12 @@ class AccountCreateParams(TypedDict, total=False):
     with its activity. This is generally the beneficiary of the funds.
     """
 
-    loan: Loan
-    """The loan details for the account."""
+    loan: Dict[str, object]
+    """The Loan that will fund the Account. Required if `funding` is `loan`."""
 
     program_id: str
     """The identifier for the Program that this Account falls under.
 
     Required if your Group operates more than one Program. List your
     [Programs](#programs) to find their identifiers.
-    """
-
-
-class Loan(TypedDict, total=False, extra_items=object):  # type: ignore[call-arg]
-    """The loan details for the account."""
-
-    credit_limit: Required[int]
-    """The maximum amount of money that can be drawn from the Account."""
-
-    grace_period_days: int
-    """
-    The number of days after the statement date that the Account can be past due
-    before being considered delinquent.
-    """
-
-    maturity_date: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
-    """The date on which the loan matures."""
-
-    statement_day_of_month: int
-    """The day of the month on which the loan statement is generated."""
-
-    statement_payment_type: Literal["balance"]
-    """The type of statement payment for the account.
-
-    - `balance` - The borrower must pay the full balance of the loan at the end of
-      the statement period.
     """
