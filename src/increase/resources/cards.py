@@ -59,6 +59,7 @@ class CardsResource(SyncAPIResource):
         account_id: str,
         authorization_controls: card_create_params.AuthorizationControls | Omit = omit,
         billing_address: card_create_params.BillingAddress | Omit = omit,
+        card_program: card_create_params.CardProgram | Omit = omit,
         cardholder_name: card_create_params.CardholderName | Omit = omit,
         description: str | Omit = omit,
         digital_wallet: card_create_params.DigitalWallet | Omit = omit,
@@ -83,6 +84,8 @@ class CardsResource(SyncAPIResource):
           billing_address: The card's billing address. This is used in card authorizations to
               [validate the address provided by the acquirer](/documentation/address-verification-system-codes-and-overrides).
               If not provided, the address associated with the account's entity will be used.
+
+          card_program: Details about the specific type of card program being created.
 
           cardholder_name: The name of the cardholder. Used to respond to Account Name Inquiry requests
               from acquirers in Card Validations.
@@ -118,6 +121,7 @@ class CardsResource(SyncAPIResource):
                     "account_id": account_id,
                     "authorization_controls": authorization_controls,
                     "billing_address": billing_address,
+                    "card_program": card_program,
                     "cardholder_name": cardholder_name,
                     "description": description,
                     "digital_wallet": digital_wallet,
@@ -569,6 +573,7 @@ class AsyncCardsResource(AsyncAPIResource):
         account_id: str,
         authorization_controls: card_create_params.AuthorizationControls | Omit = omit,
         billing_address: card_create_params.BillingAddress | Omit = omit,
+        card_program: card_create_params.CardProgram | Omit = omit,
         cardholder_name: card_create_params.CardholderName | Omit = omit,
         description: str | Omit = omit,
         digital_wallet: card_create_params.DigitalWallet | Omit = omit,
@@ -593,6 +598,8 @@ class AsyncCardsResource(AsyncAPIResource):
           billing_address: The card's billing address. This is used in card authorizations to
               [validate the address provided by the acquirer](/documentation/address-verification-system-codes-and-overrides).
               If not provided, the address associated with the account's entity will be used.
+
+          card_program: Details about the specific type of card program being created.
 
           cardholder_name: The name of the cardholder. Used to respond to Account Name Inquiry requests
               from acquirers in Card Validations.
@@ -628,6 +635,7 @@ class AsyncCardsResource(AsyncAPIResource):
                     "account_id": account_id,
                     "authorization_controls": authorization_controls,
                     "billing_address": billing_address,
+                    "card_program": card_program,
                     "cardholder_name": cardholder_name,
                     "description": description,
                     "digital_wallet": digital_wallet,
