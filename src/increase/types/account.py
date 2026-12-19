@@ -1,52 +1,14 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import TYPE_CHECKING, Dict, Optional
-from datetime import date, datetime
+from datetime import datetime
 from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = ["Account", "Loan"]
-
-
-class Loan(BaseModel):
-    """The Account's loan-related information, if the Account is a loan account."""
-
-    credit_limit: int
-    """The maximum amount of money that can be borrowed on the Account."""
-
-    grace_period_days: int
-    """
-    The number of days after the statement date that the Account can be past due
-    before being considered delinquent.
-    """
-
-    maturity_date: Optional[date] = None
-    """The date on which the loan matures."""
-
-    statement_day_of_month: int
-    """The day of the month on which the loan statement is generated."""
-
-    statement_payment_type: Literal["balance"]
-    """The type of payment for the loan.
-
-    - `balance` - The borrower must pay the full balance of the loan at the end of
-      the statement period.
-    """
-
-    if TYPE_CHECKING:
-        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
-        # value to this field, so for compatibility we avoid doing it at runtime.
-        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
-
-        # Stub to indicate that arbitrary properties are accepted.
-        # To access properties that are not valid identifiers you can use `getattr`, e.g.
-        # `getattr(obj, '$type')`
-        def __getattr__(self, attr: str) -> object: ...
-    else:
-        __pydantic_extra__: Dict[str, object]
+__all__ = ["Account"]
 
 
 class Account(BaseModel):
@@ -126,9 +88,6 @@ class Account(BaseModel):
     a decimal number. For example, a 1% interest rate would be represented as
     "0.01".
     """
-
-    loan: Optional[Loan] = None
-    """The Account's loan-related information, if the Account is a loan account."""
 
     name: str
     """The name you choose for the Account."""

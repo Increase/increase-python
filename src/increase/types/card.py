@@ -27,6 +27,13 @@ __all__ = [
     "AuthorizationControlsUsageSingleUse",
     "AuthorizationControlsUsageSingleUseSettlementAmount",
     "BillingAddress",
+    "CardProgram",
+    "CardProgramCommercialChoiceOmni",
+    "CardProgramFleet",
+    "CardProgramFleetPrompt",
+    "CardProgramFleetPurchaseRestrictions",
+    "CardProgramFleetPurchaseRestrictionsAllowedCategory",
+    "CardProgramFleetPurchaseRestrictionsAllowedGasolineGrade",
     "CardholderName",
     "DigitalWallet",
     "Renewal",
@@ -246,6 +253,197 @@ class BillingAddress(BaseModel):
     """The US state of the billing address."""
 
 
+class CardProgramCommercialChoiceOmni(BaseModel):
+    """Details for a Commercial Choice Omni card.
+
+    Present if and only if `program_type` is equal to `commercial_choice_omni`.
+    """
+
+    rate: Optional[str] = None
+    """The interchange rate for the card as a string containing a decimal number.
+
+    For example, 2.5% would be represented as "0.025".
+    """
+
+
+class CardProgramFleetPrompt(BaseModel):
+    category: Literal[
+        "generic_identifier",
+        "vehicle_identifier",
+        "driver_identifier",
+        "odometer_reading",
+        "trailer_number",
+        "employee_number",
+        "work_order_or_purchase_order_number",
+    ]
+    """The data to prompt for.
+
+    - `generic_identifier` - A generic identifier. The terminal prompts for "User
+      ID".
+    - `vehicle_identifier` - The identifier of the vehicle.
+    - `driver_identifier` - The identifier of the driver.
+    - `odometer_reading` - The odometer reading of the vehicle.
+    - `trailer_number` - The trailer number.
+    - `employee_number` - The employee number.
+    - `work_order_or_purchase_order_number` - The work order or purchase order
+      number. Do not use this for cards that are also stored on file with merchants.
+    """
+
+
+class CardProgramFleetPurchaseRestrictionsAllowedCategory(BaseModel):
+    category: Literal[
+        "gasoline",
+        "diesel",
+        "off_road_fuel",
+        "electric_vehicle_charging",
+        "natural_gas",
+        "kerosene",
+        "aviation_fuel",
+        "marine_fuel",
+        "packaged_fuel",
+        "vehicle_products_and_services",
+        "aviation_products_and_services",
+        "marine_products_and_services",
+        "merchandise",
+        "store_services",
+        "tobacco",
+        "alcohol",
+        "food",
+        "lottery",
+        "money_orders",
+        "health_and_beauty",
+        "general_publications",
+        "prepaid_and_bill_pay",
+        "cannabinoids",
+    ]
+    """The category that is allowed.
+
+    - `gasoline` - Dispensed gasoline, including ethanol blends.
+    - `diesel` - Dispensed diesel, including biodiesel, diesel exhaust fluid, and
+      heating oil.
+    - `off_road_fuel` - Dispensed off-road fuels, such as non-taxable gasoline and
+      diesel and reefer fuel.
+    - `electric_vehicle_charging` - Electric vehicle charging.
+    - `natural_gas` - Dispensed compressed or liquefied natural gas, including
+      hydrogen blends.
+    - `kerosene` - Dispensed kerosene.
+    - `aviation_fuel` - Aviation fuels.
+    - `marine_fuel` - Marine fuels.
+    - `packaged_fuel` - Packaged fuels sold in bulk, including containers of diesel
+      exhaust fluid.
+    - `vehicle_products_and_services` - Vehicle products and services, such as motor
+      oil, car washes, and repairs.
+    - `aviation_products_and_services` - Aviation products and services.
+    - `marine_products_and_services` - Marine products and services.
+    - `merchandise` - General merchandise.
+    - `store_services` - Store services.
+    - `tobacco` - Tobacco products.
+    - `alcohol` - Alcohol.
+    - `food` - Food and non-alcoholic beverages.
+    - `lottery` - Lottery tickets.
+    - `money_orders` - Money orders.
+    - `health_and_beauty` - Health and beauty care products.
+    - `general_publications` - General publications, such as newspapers and
+      magazines.
+    - `prepaid_and_bill_pay` - Prepaid cards and bill payments.
+    - `cannabinoids` - Cannabinoid products.
+    """
+
+
+class CardProgramFleetPurchaseRestrictionsAllowedGasolineGrade(BaseModel):
+    grade: Literal["regular", "mid_or_plus", "premium_or_super"]
+    """The grade of gasoline that is allowed.
+
+    - `regular` - Regular gasoline, including blends.
+    - `mid_or_plus` - Mid-grade or plus gasoline, including blends.
+    - `premium_or_super` - Premium or super gasoline, including blends.
+    """
+
+
+class CardProgramFleetPurchaseRestrictions(BaseModel):
+    """Restricts what the card can be used to purchase at fuel merchants.
+
+    If not present, the card is not restricted.
+    """
+
+    allowed_categories: List[CardProgramFleetPurchaseRestrictionsAllowedCategory]
+    """The categories of products and services the card can be used to purchase.
+
+    Purchases in every other category are restricted.
+    """
+
+    allowed_gasoline_grades: Optional[List[CardProgramFleetPurchaseRestrictionsAllowedGasolineGrade]] = None
+    """The grades of gasoline the card can be used to purchase.
+
+    If not present, every grade is allowed.
+    """
+
+
+class CardProgramFleet(BaseModel):
+    """Details for a fleet card.
+
+    Present if and only if `program_type` is equal to `fleet`.
+    """
+
+    prompts: Optional[List[CardProgramFleetPrompt]] = None
+    """The data the terminal prompts the cardholder for when the card is used, in
+    order.
+
+    If not present, the cardholder is not prompted.
+    """
+
+    purchase_restrictions: Optional[CardProgramFleetPurchaseRestrictions] = None
+    """Restricts what the card can be used to purchase at fuel merchants.
+
+    If not present, the card is not restricted.
+    """
+
+
+class CardProgram(BaseModel):
+    """Details about the specific type of card program the Card was created with."""
+
+    commercial_choice_omni: Optional[CardProgramCommercialChoiceOmni] = None
+    """Details for a Commercial Choice Omni card.
+
+    Present if and only if `program_type` is equal to `commercial_choice_omni`.
+    """
+
+    fleet: Optional[CardProgramFleet] = None
+    """Details for a fleet card.
+
+    Present if and only if `program_type` is equal to `fleet`.
+    """
+
+    program_type: Literal[
+        "corporate_credit",
+        "corporate_prepaid",
+        "business_credit",
+        "business_debit",
+        "consumer_credit",
+        "consumer_debit",
+        "workplace_benefits_prepaid",
+        "fleet",
+        "commercial_choice_omni",
+        "employee_benefits_prepaid",
+    ]
+    """The type of card.
+
+    - `corporate_credit` - A corporate credit card.
+    - `corporate_prepaid` - A corporate prepaid card.
+    - `business_credit` - A business credit card.
+    - `business_debit` - A business debit card.
+    - `consumer_credit` - A consumer credit card.
+    - `consumer_debit` - A consumer debit card.
+    - `workplace_benefits_prepaid` - A prepaid card for workplace benefits
+      (FSA/HRA).
+    - `fleet` - A fleet card for managing fuel and vehicle expenses.
+    - `commercial_choice_omni` - A virtual-only commercial card product for custom
+      interchange agreements.
+    - `employee_benefits_prepaid` - A prepaid card for employee benefits, such as a
+      health savings account (HSA).
+    """
+
+
 class CardholderName(BaseModel):
     """The name of the cardholder.
 
@@ -349,6 +547,9 @@ class Card(BaseModel):
 
     bin: str
     """The Bank Identification Number (BIN) of the Card."""
+
+    card_program: CardProgram
+    """Details about the specific type of card program the Card was created with."""
 
     cardholder_name: Optional[CardholderName] = None
     """The name of the cardholder.

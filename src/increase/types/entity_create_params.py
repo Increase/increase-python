@@ -353,7 +353,7 @@ class CorporationBeneficialOwner(TypedDict, total=False, extra_items=object):  #
     """This person's role or title within the entity."""
 
 
-class CorporationLegalIdentifier(TypedDict, total=False, extra_items=object):  # type: ignore[call-arg]
+class CorporationLegalIdentifier(TypedDict, total=False):
     """The legal identifier of the corporation.
 
     This is usually the Employer Identification Number (EIN). This replaces the deprecated `tax_identifier` field.
@@ -374,6 +374,13 @@ class CorporationLegalIdentifier(TypedDict, total=False, extra_items=object):  #
       nine digits with no dashes or other separators.
     - `other` - A legal identifier issued by a foreign government, like a tax
       identification number or registration number.
+    """
+
+    issued_on: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
+    """The date on which the legal identifier was issued.
+
+    This field isn't required, but it can be useful to track cases where a US tax
+    identifier is recently issued.
     """
 
 

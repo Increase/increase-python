@@ -296,6 +296,14 @@ from .real_time_decisions import (
     RealTimeDecisionsResourceWithStreamingResponse,
     AsyncRealTimeDecisionsResourceWithStreamingResponse,
 )
+from .security_audit_logs import (
+    SecurityAuditLogsResource,
+    AsyncSecurityAuditLogsResource,
+    SecurityAuditLogsResourceWithRawResponse,
+    AsyncSecurityAuditLogsResourceWithRawResponse,
+    SecurityAuditLogsResourceWithStreamingResponse,
+    AsyncSecurityAuditLogsResourceWithStreamingResponse,
+)
 from .ach_prenotifications import (
     ACHPrenotificationsResource,
     AsyncACHPrenotificationsResource,
@@ -780,6 +788,12 @@ __all__ = [
     "AsyncRealTimeDecisionsResourceWithRawResponse",
     "RealTimeDecisionsResourceWithStreamingResponse",
     "AsyncRealTimeDecisionsResourceWithStreamingResponse",
+    "SecurityAuditLogsResource",
+    "AsyncSecurityAuditLogsResource",
+    "SecurityAuditLogsResourceWithRawResponse",
+    "AsyncSecurityAuditLogsResourceWithRawResponse",
+    "SecurityAuditLogsResourceWithStreamingResponse",
+    "AsyncSecurityAuditLogsResourceWithStreamingResponse",
     "IntrafiAccountEnrollmentsResource",
     "AsyncIntrafiAccountEnrollmentsResource",
     "IntrafiAccountEnrollmentsResourceWithRawResponse",
