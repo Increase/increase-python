@@ -138,7 +138,7 @@ class CorporationAddress(TypedDict, total=False):
     """The ZIP or postal code of the address. Required in certain countries."""
 
 
-class CorporationLegalIdentifier(TypedDict, total=False, extra_items=object):  # type: ignore[call-arg]
+class CorporationLegalIdentifier(TypedDict, total=False):
     """The legal identifier of the corporation.
 
     This is usually the Employer Identification Number (EIN).
@@ -159,6 +159,13 @@ class CorporationLegalIdentifier(TypedDict, total=False, extra_items=object):  #
       nine digits with no dashes or other separators.
     - `other` - A legal identifier issued by a foreign government, like a tax
       identification number or registration number.
+    """
+
+    issued_on: Annotated[Union[str, date], PropertyInfo(format="iso8601")]
+    """The date on which the legal identifier was issued.
+
+    This field isn't required, but it can be useful to track cases where a US tax
+    identifier is recently issued.
     """
 
 
