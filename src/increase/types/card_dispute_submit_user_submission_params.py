@@ -97,7 +97,10 @@ class CardDisputeSubmitUserSubmissionParams(TypedDict, total=False):
     """
 
     attachment_files: Iterable[AttachmentFile]
-    """The files to be attached to the user submission."""
+    """The files to be attached to the user submission.
+
+    Up to 10 files can be provided.
+    """
 
     explanation: str
     """
