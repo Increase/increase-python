@@ -64,6 +64,7 @@ Methods:
 - <code title="post /cards/{card_id}/create_details_token">client.cards.<a href="./src/increase/resources/cards.py">create_details_token</a>(card_id) -> <a href="./src/increase/types/card_details_token.py">CardDetailsToken</a></code>
 - <code title="get /cards/{card_id}/details">client.cards.<a href="./src/increase/resources/cards.py">details</a>(card_id) -> <a href="./src/increase/types/card_details.py">CardDetails</a></code>
 - <code title="post /cards/{card_id}/renew">client.cards.<a href="./src/increase/resources/cards.py">renew</a>(card_id) -> <a href="./src/increase/types/card.py">Card</a></code>
+- <code title="post /cards/{card_id}/update_encrypted_pin">client.cards.<a href="./src/increase/resources/cards.py">update_encrypted_pin</a>(card_id, \*\*<a href="src/increase/types/card_update_encrypted_pin_params.py">params</a>) -> <a href="./src/increase/types/card.py">Card</a></code>
 - <code title="post /cards/{card_id}/update_pin">client.cards.<a href="./src/increase/resources/cards.py">update_pin</a>(card_id, \*\*<a href="src/increase/types/card_update_pin_params.py">params</a>) -> <a href="./src/increase/types/card_details.py">CardDetails</a></code>
 
 # CardPayments
