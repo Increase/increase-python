@@ -184,6 +184,14 @@ from .card_authorizations import (
     CardAuthorizationsResourceWithStreamingResponse,
     AsyncCardAuthorizationsResourceWithStreamingResponse,
 )
+from .security_audit_logs import (
+    SecurityAuditLogsResource,
+    AsyncSecurityAuditLogsResource,
+    SecurityAuditLogsResourceWithRawResponse,
+    AsyncSecurityAuditLogsResourceWithRawResponse,
+    SecurityAuditLogsResourceWithStreamingResponse,
+    AsyncSecurityAuditLogsResourceWithStreamingResponse,
+)
 from .card_authentications import (
     CardAuthenticationsResource,
     AsyncCardAuthenticationsResource,
@@ -550,6 +558,12 @@ __all__ = [
     "AsyncExportsResourceWithRawResponse",
     "ExportsResourceWithStreamingResponse",
     "AsyncExportsResourceWithStreamingResponse",
+    "SecurityAuditLogsResource",
+    "AsyncSecurityAuditLogsResource",
+    "SecurityAuditLogsResourceWithRawResponse",
+    "AsyncSecurityAuditLogsResourceWithRawResponse",
+    "SecurityAuditLogsResourceWithStreamingResponse",
+    "AsyncSecurityAuditLogsResourceWithStreamingResponse",
     "CardTokensResource",
     "AsyncCardTokensResource",
     "CardTokensResourceWithRawResponse",
