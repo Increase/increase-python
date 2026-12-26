@@ -453,6 +453,47 @@ class TestCards:
             )
 
     @parametrize
+    def test_method_update_encrypted_pin(self, client: Increase) -> None:
+        card = client.cards.update_encrypted_pin(
+            card_id="card_oubs0hwk5rn6knuecxg2",
+            encrypted_pin="gV6PRtNPz0DTU0PPQrPnPQ==",
+        )
+        assert_matches_type(Card, card, path=["response"])
+
+    @parametrize
+    def test_raw_response_update_encrypted_pin(self, client: Increase) -> None:
+
+        response = client.cards.with_raw_response.update_encrypted_pin(
+            card_id="card_oubs0hwk5rn6knuecxg2",
+            encrypted_pin="gV6PRtNPz0DTU0PPQrPnPQ==",
+        )
+
+        assert response.is_closed is True
+        card = response.parse()
+        assert_matches_type(Card, card, path=["response"])
+
+    @parametrize
+    def test_streaming_response_update_encrypted_pin(self, client: Increase) -> None:
+        with client.cards.with_streaming_response.update_encrypted_pin(
+            card_id="card_oubs0hwk5rn6knuecxg2",
+            encrypted_pin="gV6PRtNPz0DTU0PPQrPnPQ==",
+        ) as response:
+            assert not response.is_closed
+
+            card = response.parse()
+            assert_matches_type(Card, card, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_update_encrypted_pin(self, client: Increase) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `card_id` but received ''"):
+            client.cards.with_raw_response.update_encrypted_pin(
+                card_id="",
+                encrypted_pin="gV6PRtNPz0DTU0PPQrPnPQ==",
+            )
+
+    @parametrize
     def test_method_update_pin(self, client: Increase) -> None:
         card = client.cards.update_pin(
             card_id="card_oubs0hwk5rn6knuecxg2",
@@ -925,6 +966,47 @@ class TestAsyncCards:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `card_id` but received ''"):
             await async_client.cards.with_raw_response.renew(
                 "",
+            )
+
+    @parametrize
+    async def test_method_update_encrypted_pin(self, async_client: AsyncIncrease) -> None:
+        card = await async_client.cards.update_encrypted_pin(
+            card_id="card_oubs0hwk5rn6knuecxg2",
+            encrypted_pin="gV6PRtNPz0DTU0PPQrPnPQ==",
+        )
+        assert_matches_type(Card, card, path=["response"])
+
+    @parametrize
+    async def test_raw_response_update_encrypted_pin(self, async_client: AsyncIncrease) -> None:
+
+        response = await async_client.cards.with_raw_response.update_encrypted_pin(
+            card_id="card_oubs0hwk5rn6knuecxg2",
+            encrypted_pin="gV6PRtNPz0DTU0PPQrPnPQ==",
+        )
+
+        assert response.is_closed is True
+        card = await response.parse()
+        assert_matches_type(Card, card, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_update_encrypted_pin(self, async_client: AsyncIncrease) -> None:
+        async with async_client.cards.with_streaming_response.update_encrypted_pin(
+            card_id="card_oubs0hwk5rn6knuecxg2",
+            encrypted_pin="gV6PRtNPz0DTU0PPQrPnPQ==",
+        ) as response:
+            assert not response.is_closed
+
+            card = await response.parse()
+            assert_matches_type(Card, card, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_update_encrypted_pin(self, async_client: AsyncIncrease) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `card_id` but received ''"):
+            await async_client.cards.with_raw_response.update_encrypted_pin(
+                card_id="",
+                encrypted_pin="gV6PRtNPz0DTU0PPQrPnPQ==",
             )
 
     @parametrize

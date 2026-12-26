@@ -180,6 +180,14 @@ from .card_authorizations import (
     CardAuthorizationsResourceWithStreamingResponse,
     AsyncCardAuthorizationsResourceWithStreamingResponse,
 )
+from .security_audit_logs import (
+    SecurityAuditLogsResource,
+    AsyncSecurityAuditLogsResource,
+    SecurityAuditLogsResourceWithRawResponse,
+    AsyncSecurityAuditLogsResourceWithRawResponse,
+    SecurityAuditLogsResourceWithStreamingResponse,
+    AsyncSecurityAuditLogsResourceWithStreamingResponse,
+)
 from .card_authentications import (
     CardAuthenticationsResource,
     AsyncCardAuthenticationsResource,
@@ -474,6 +482,10 @@ class SimulationsResource(SyncAPIResource):
         return ExportsResource(self._client)
 
     @cached_property
+    def security_audit_logs(self) -> SecurityAuditLogsResource:
+        return SecurityAuditLogsResource(self._client)
+
+    @cached_property
     def card_tokens(self) -> CardTokensResource:
         return CardTokensResource(self._client)
 
@@ -649,6 +661,10 @@ class AsyncSimulationsResource(AsyncAPIResource):
     @cached_property
     def exports(self) -> AsyncExportsResource:
         return AsyncExportsResource(self._client)
+
+    @cached_property
+    def security_audit_logs(self) -> AsyncSecurityAuditLogsResource:
+        return AsyncSecurityAuditLogsResource(self._client)
 
     @cached_property
     def card_tokens(self) -> AsyncCardTokensResource:
@@ -833,6 +849,10 @@ class SimulationsResourceWithRawResponse:
         return ExportsResourceWithRawResponse(self._simulations.exports)
 
     @cached_property
+    def security_audit_logs(self) -> SecurityAuditLogsResourceWithRawResponse:
+        return SecurityAuditLogsResourceWithRawResponse(self._simulations.security_audit_logs)
+
+    @cached_property
     def card_tokens(self) -> CardTokensResourceWithRawResponse:
         return CardTokensResourceWithRawResponse(self._simulations.card_tokens)
 
@@ -996,6 +1016,10 @@ class AsyncSimulationsResourceWithRawResponse:
     @cached_property
     def exports(self) -> AsyncExportsResourceWithRawResponse:
         return AsyncExportsResourceWithRawResponse(self._simulations.exports)
+
+    @cached_property
+    def security_audit_logs(self) -> AsyncSecurityAuditLogsResourceWithRawResponse:
+        return AsyncSecurityAuditLogsResourceWithRawResponse(self._simulations.security_audit_logs)
 
     @cached_property
     def card_tokens(self) -> AsyncCardTokensResourceWithRawResponse:
@@ -1163,6 +1187,10 @@ class SimulationsResourceWithStreamingResponse:
     @cached_property
     def exports(self) -> ExportsResourceWithStreamingResponse:
         return ExportsResourceWithStreamingResponse(self._simulations.exports)
+
+    @cached_property
+    def security_audit_logs(self) -> SecurityAuditLogsResourceWithStreamingResponse:
+        return SecurityAuditLogsResourceWithStreamingResponse(self._simulations.security_audit_logs)
 
     @cached_property
     def card_tokens(self) -> CardTokensResourceWithStreamingResponse:
@@ -1336,6 +1364,10 @@ class AsyncSimulationsResourceWithStreamingResponse:
     @cached_property
     def exports(self) -> AsyncExportsResourceWithStreamingResponse:
         return AsyncExportsResourceWithStreamingResponse(self._simulations.exports)
+
+    @cached_property
+    def security_audit_logs(self) -> AsyncSecurityAuditLogsResourceWithStreamingResponse:
+        return AsyncSecurityAuditLogsResourceWithStreamingResponse(self._simulations.security_audit_logs)
 
     @cached_property
     def card_tokens(self) -> AsyncCardTokensResourceWithStreamingResponse:
