@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.569.0](https://github.com/Increase/increase-python/compare/v0.568.0...v0.569.0) (2026-12-30)
+
+
+### Features
+
+* **api:** api update ([#1776](https://github.com/Increase/increase-python/issues/1776)) ([8658912](https://github.com/Increase/increase-python/commit/8658912c04b3221f497caf82d2e01ed04f1bc208))
+
 ## [0.568.0](https://github.com/Increase/increase-python/compare/v0.567.0...v0.568.0) (2026-12-19)
 
 
