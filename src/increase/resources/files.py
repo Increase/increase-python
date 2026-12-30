@@ -102,7 +102,8 @@ class FilesResource(SyncAPIResource):
 
           purpose: What the File will be used for in Increase's systems.
 
-              - `card_dispute_attachment` - A file to be attached to a Card Dispute.
+              - `card_dispute_attachment` - A file to be attached to a Card Dispute. This must
+                be a PDF, JPEG, TIFF, or PNG.
               - `check_image_front` - An image of the front of a check, used for check
                 deposits.
               - `check_image_back` - An image of the back of a check, used for check deposits.
@@ -394,7 +395,8 @@ class AsyncFilesResource(AsyncAPIResource):
 
           purpose: What the File will be used for in Increase's systems.
 
-              - `card_dispute_attachment` - A file to be attached to a Card Dispute.
+              - `card_dispute_attachment` - A file to be attached to a Card Dispute. This must
+                be a PDF, JPEG, TIFF, or PNG.
               - `check_image_front` - An image of the front of a check, used for check
                 deposits.
               - `check_image_back` - An image of the back of a check, used for check deposits.

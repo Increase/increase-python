@@ -84,8 +84,8 @@ class CardDisputesResource(SyncAPIResource):
               provided. If provided, the amount must be less than or equal to the amount of
               the transaction.
 
-          attachment_files: The files to be attached to the initial dispute submission. Can only be provided
-              along with the network-specific details.
+          attachment_files: The files to be attached to the initial dispute submission. Up to 10 files can
+              be provided. Can only be provided along with the network-specific details.
 
           explanation: The free-form explanation provided to Increase to provide more context for the
               user submission. This field is not sent directly to the card networks. Can only
@@ -346,7 +346,7 @@ class CardDisputesResource(SyncAPIResource):
               If provided, the amount must be less than or equal to the amount of the
               transaction.
 
-          attachment_files: The files to be attached to the user submission.
+          attachment_files: The files to be attached to the user submission. Up to 10 files can be provided.
 
           explanation: The free-form explanation provided to Increase to provide more context for the
               user submission. This field is not sent directly to the card networks.
@@ -489,8 +489,8 @@ class AsyncCardDisputesResource(AsyncAPIResource):
               provided. If provided, the amount must be less than or equal to the amount of
               the transaction.
 
-          attachment_files: The files to be attached to the initial dispute submission. Can only be provided
-              along with the network-specific details.
+          attachment_files: The files to be attached to the initial dispute submission. Up to 10 files can
+              be provided. Can only be provided along with the network-specific details.
 
           explanation: The free-form explanation provided to Increase to provide more context for the
               user submission. This field is not sent directly to the card networks. Can only
@@ -751,7 +751,7 @@ class AsyncCardDisputesResource(AsyncAPIResource):
               If provided, the amount must be less than or equal to the amount of the
               transaction.
 
-          attachment_files: The files to be attached to the user submission.
+          attachment_files: The files to be attached to the user submission. Up to 10 files can be provided.
 
           explanation: The free-form explanation provided to Increase to provide more context for the
               user submission. This field is not sent directly to the card networks.
