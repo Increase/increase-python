@@ -11,6 +11,7 @@ from ..types import (
     card_create_params,
     card_update_params,
     card_update_pin_params,
+    card_update_encrypted_pin_params,
     card_create_details_iframe_params,
 )
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
@@ -500,6 +501,61 @@ class CardsResource(SyncAPIResource):
             cast_to=Card,
         )
 
+    def update_encrypted_pin(
+        self,
+        card_id: str,
+        *,
+        encrypted_pin: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Card:
+        """
+        Set a Card's PIN from a PIN that was encrypted in your end user's browser, so
+        that the plaintext PIN never passes through your systems. Use the
+        [Card PIN encryption library](/documentation/card-pin-encryption) to produce the
+        `encrypted_pin`, passing it the identifier of this Card. Each `encrypted_pin`
+        can only be submitted once, can only be used with the Card it was encrypted for,
+        and expires 15 minutes after it is created. This returns the Card rather than
+        its details, so that the PIN is not sent back to you.
+
+        Args:
+          card_id: The identifier of the Card to update the PIN for.
+
+          encrypted_pin: The PIN, encrypted in your end user's browser with the Card PIN encryption
+              library for this Card. Treat this as an opaque string.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not card_id:
+            raise ValueError(f"Expected a non-empty value for `card_id` but received {card_id!r}")
+        return self._post(
+            path_template("/cards/{card_id}/update_encrypted_pin", card_id=card_id),
+            body=maybe_transform(
+                {"encrypted_pin": encrypted_pin}, card_update_encrypted_pin_params.CardUpdateEncryptedPinParams
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Card,
+        )
+
     def update_pin(
         self,
         card_id: str,
@@ -513,8 +569,13 @@ class CardsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> CardDetails:
-        """
-        Update a Card's PIN
+        """This endpoint is deprecated.
+
+        Use
+        [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin)
+        instead, which accepts a PIN encrypted in your end user's browser with the
+        [Card PIN encryption library](/documentation/card-pin-encryption), so the
+        plaintext PIN never passes through your systems.
 
         Args:
           card_id: The identifier of the Card to update the PIN for.
@@ -1014,6 +1075,61 @@ class AsyncCardsResource(AsyncAPIResource):
             cast_to=Card,
         )
 
+    async def update_encrypted_pin(
+        self,
+        card_id: str,
+        *,
+        encrypted_pin: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
+    ) -> Card:
+        """
+        Set a Card's PIN from a PIN that was encrypted in your end user's browser, so
+        that the plaintext PIN never passes through your systems. Use the
+        [Card PIN encryption library](/documentation/card-pin-encryption) to produce the
+        `encrypted_pin`, passing it the identifier of this Card. Each `encrypted_pin`
+        can only be submitted once, can only be used with the Card it was encrypted for,
+        and expires 15 minutes after it is created. This returns the Card rather than
+        its details, so that the PIN is not sent back to you.
+
+        Args:
+          card_id: The identifier of the Card to update the PIN for.
+
+          encrypted_pin: The PIN, encrypted in your end user's browser with the Card PIN encryption
+              library for this Card. Treat this as an opaque string.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
+        """
+        if not card_id:
+            raise ValueError(f"Expected a non-empty value for `card_id` but received {card_id!r}")
+        return await self._post(
+            path_template("/cards/{card_id}/update_encrypted_pin", card_id=card_id),
+            body=await async_maybe_transform(
+                {"encrypted_pin": encrypted_pin}, card_update_encrypted_pin_params.CardUpdateEncryptedPinParams
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
+            ),
+            cast_to=Card,
+        )
+
     async def update_pin(
         self,
         card_id: str,
@@ -1027,8 +1143,13 @@ class AsyncCardsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
         idempotency_key: str | None = None,
     ) -> CardDetails:
-        """
-        Update a Card's PIN
+        """This endpoint is deprecated.
+
+        Use
+        [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin)
+        instead, which accepts a PIN encrypted in your end user's browser with the
+        [Card PIN encryption library](/documentation/card-pin-encryption), so the
+        plaintext PIN never passes through your systems.
 
         Args:
           card_id: The identifier of the Card to update the PIN for.
@@ -1089,6 +1210,9 @@ class CardsResourceWithRawResponse:
         self.renew = to_raw_response_wrapper(
             cards.renew,
         )
+        self.update_encrypted_pin = to_raw_response_wrapper(
+            cards.update_encrypted_pin,
+        )
         self.update_pin = to_raw_response_wrapper(
             cards.update_pin,
         )
@@ -1121,6 +1245,9 @@ class AsyncCardsResourceWithRawResponse:
         )
         self.renew = async_to_raw_response_wrapper(
             cards.renew,
+        )
+        self.update_encrypted_pin = async_to_raw_response_wrapper(
+            cards.update_encrypted_pin,
         )
         self.update_pin = async_to_raw_response_wrapper(
             cards.update_pin,
@@ -1155,6 +1282,9 @@ class CardsResourceWithStreamingResponse:
         self.renew = to_streamed_response_wrapper(
             cards.renew,
         )
+        self.update_encrypted_pin = to_streamed_response_wrapper(
+            cards.update_encrypted_pin,
+        )
         self.update_pin = to_streamed_response_wrapper(
             cards.update_pin,
         )
@@ -1187,6 +1317,9 @@ class AsyncCardsResourceWithStreamingResponse:
         )
         self.renew = async_to_streamed_response_wrapper(
             cards.renew,
+        )
+        self.update_encrypted_pin = async_to_streamed_response_wrapper(
+            cards.update_encrypted_pin,
         )
         self.update_pin = async_to_streamed_response_wrapper(
             cards.update_pin,

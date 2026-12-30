@@ -163,6 +163,7 @@ _CategoryReservedKeywords = TypedDict(
                 "real_time_payments_request_for_payment.updated",
                 "sepa_instant_transfer.created",
                 "sepa_instant_transfer.updated",
+                "security_audit_log.created",
                 "swift_transfer.created",
                 "swift_transfer.updated",
                 "transaction.created",
