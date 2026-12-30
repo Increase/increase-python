@@ -107,6 +107,7 @@ __all__ = [
     "SourceSwiftTransferIntention",
     "SourceSwiftTransferReturn",
     "SourceUkFasterPaymentSystemTransferAcceptance",
+    "SourceUkFasterPaymentSystemTransferReturn",
     "SourceWireTransferIntention",
 ]
 
@@ -6186,6 +6187,34 @@ class SourceUkFasterPaymentSystemTransferAcceptance(BaseModel):
         __pydantic_extra__: Dict[str, object]
 
 
+class SourceUkFasterPaymentSystemTransferReturn(BaseModel):
+    """An UK Faster Payment System Transfer Return object.
+
+    This field will be present in the JSON response if and only if `category` is equal to `uk_faster_payment_system_transfer_return`. A UK Faster Payment System Transfer Return is created when a UK Faster Payment System Transfer sent from Increase is returned by the recipient's bank after it was accepted.
+    """
+
+    returned_at: datetime
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date and time at which
+    the recipient's bank returned the transfer.
+    """
+
+    settlement_amount: int
+    """The returned amount in USD cents."""
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
 class SourceWireTransferIntention(BaseModel):
     """A Wire Transfer Intention object.
 
@@ -6268,6 +6297,7 @@ class Source(BaseModel):
         "blockchain_offramp_transfer_settlement",
         "uk_faster_payment_system_transfer_acceptance",
         "sepa_instant_transfer_acceptance",
+        "uk_faster_payment_system_transfer_return",
         "loan_purchase",
         "loan_distribution",
         "loan_draw",
@@ -6369,6 +6399,9 @@ class Source(BaseModel):
       `uk_faster_payment_system_transfer_acceptance` object.
     - `sepa_instant_transfer_acceptance` - SEPA Instant Transfer Acceptance: details
       will be under the `sepa_instant_transfer_acceptance` object.
+    - `uk_faster_payment_system_transfer_return` - UK Faster Payment System Transfer
+      Return: details will be under the `uk_faster_payment_system_transfer_return`
+      object.
     - `loan_purchase` - Loan Purchase Offer Purchase: details will be under the
       `loan_purchase` object.
     - `loan_distribution` - Loan Distribution: details will be under the
@@ -6773,6 +6806,15 @@ class Source(BaseModel):
     equal to `uk_faster_payment_system_transfer_acceptance`. A UK Faster Payment
     System Transfer Acceptance is created when a UK Faster Payment System Transfer
     sent from Increase is accepted by the recipient's bank.
+    """
+
+    uk_faster_payment_system_transfer_return: Optional[SourceUkFasterPaymentSystemTransferReturn] = None
+    """An UK Faster Payment System Transfer Return object.
+
+    This field will be present in the JSON response if and only if `category` is
+    equal to `uk_faster_payment_system_transfer_return`. A UK Faster Payment System
+    Transfer Return is created when a UK Faster Payment System Transfer sent from
+    Increase is returned by the recipient's bank after it was accepted.
     """
 
     wire_transfer_intention: Optional[SourceWireTransferIntention] = None

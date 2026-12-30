@@ -8,7 +8,38 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = ["Account"]
+__all__ = ["Account", "Restrictions"]
+
+
+class Restrictions(BaseModel):
+    """Restrictions on money movement for the Account."""
+
+    category: Literal["no_withdrawals", "no_activity"]
+    """The kind of money movement restricted.
+
+    - `no_withdrawals` - Money cannot be withdrawn from the Account.
+    - `no_activity` - New transfers and card authorizations cannot be created.
+      Reversals, returns, and previously authorized transactions may still be
+      posted.
+    """
+
+    restricted_at: datetime
+    """
+    The [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time at which the
+    restriction was put in place.
+    """
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
 
 
 class Account(BaseModel):
@@ -97,6 +128,9 @@ class Account(BaseModel):
     The identifier of the Program determining the compliance and commercial terms of
     this Account.
     """
+
+    restrictions: Optional[Restrictions] = None
+    """Restrictions on money movement for the Account."""
 
     status: Literal["closed", "open"]
     """The status of the Account.
